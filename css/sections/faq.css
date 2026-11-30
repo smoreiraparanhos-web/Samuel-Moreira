@@ -1,0 +1,86 @@
+/* ==========================================================================
+   faq.css — Perguntas frequentes
+   <details>/<summary> nativos: funcionam sem JavaScript e com teclado.
+   faq.js só acrescenta a animação de altura ao abrir e fechar.
+   ========================================================================== */
+
+.faq__grid {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.faq__head {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.faq__list {
+  border-bottom: 1px solid var(--line);
+}
+
+.qa {
+  border-top: 1px solid var(--line);
+}
+
+.qa__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  min-height: 4rem;
+  padding-block: var(--s-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--dur-base);
+}
+
+.qa__q::-webkit-details-marker {
+  display: none;
+}
+
+.qa__q .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--accent);
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.qa[open] .qa__q .icon {
+  transform: rotate(45deg);
+}
+
+.qa__q:focus-visible {
+  outline-offset: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qa__q:hover { color: var(--accent); }
+}
+
+.qa__a {
+  overflow: hidden;
+}
+
+.qa__a p {
+  max-width: 44rem;
+  padding-bottom: var(--s-5);
+  color: var(--fg-muted);
+}
+
+@media (min-width: 64rem) {
+  .faq__grid {
+    grid-template-columns: 4fr 7fr;
+    gap: var(--s-9);
+  }
+
+  .faq__head {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}

@@ -1,0 +1,165 @@
+/* ==========================================================================
+   about.css — Sobre
+   O monograma ocupa o lugar de uma foto: a órbita gira devagar e o ponto
+   percorre o círculo em sentido contrário, em velocidade própria.
+   ========================================================================== */
+
+.about {
+  background: var(--c-graphite);
+}
+
+.about__grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.about__visual {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  align-content: start;
+}
+
+.monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(70vw, 22rem);
+  aspect-ratio: 1;
+}
+
+.monogram__orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.monogram__orbit-dash {
+  stroke: rgb(226 84 108 / 0.4);
+  stroke-dasharray: 1 7;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.monogram__dot {
+  position: absolute;
+  inset: 0;
+}
+
+.monogram__dot::before {
+  content: "";
+  position: absolute;
+  top: calc(3.5% - 4px);
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-ember);
+  box-shadow: 0 0 16px 2px rgb(226 84 108 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .monogram__dot {
+    animation: spin 34s linear infinite reverse;
+  }
+
+  .monogram__orbit-dash {
+    animation: spin 90s linear infinite;
+  }
+}
+
+.monogram__mark {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 3rem + 8vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.monogram__mark i {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--c-glow);
+}
+
+.about__caption {
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.about__text {
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+}
+
+.about__bio {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 40rem;
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+}
+
+.about__bio p + p {
+  color: var(--fg-muted);
+}
+
+.commitments {
+  display: grid;
+  max-width: 44rem;
+  margin-top: var(--s-4);
+}
+
+.commitments li {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.commitments span {
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 48rem) {
+  .commitments li {
+    grid-template-columns: 15rem 1fr;
+    align-items: baseline;
+    gap: var(--s-5);
+  }
+}
+
+@media (min-width: 64rem) {
+  .about__grid {
+    grid-template-columns: 4fr 7fr;
+    gap: var(--s-9);
+  }
+
+  .about__visual {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-7));
+  }
+
+  .monogram {
+    width: min(30vw, 24rem);
+  }
+}

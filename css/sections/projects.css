@@ -1,0 +1,280 @@
+/* ==========================================================================
+   projects.css — Exposição de projetos
+   Grade editorial de 12 colunas. Quatro formatos, para que nenhum projeto
+   repita a moldura do anterior:
+   --feature  navegador grande + celular sobreposto, texto ao lado
+   --wide     navegador em 7 colunas
+   --tall     celular sobre um "pedestal", em 4 colunas
+   --compact  navegador + celular, centralizado
+   ========================================================================== */
+
+.projects__disclaimer {
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--accent);
+  font-size: var(--fs-sm);
+}
+
+.works {
+  display: grid;
+  gap: clamp(4.5rem, 3rem + 6vw, 9rem);
+}
+
+.work {
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+}
+
+/* ---- Mídia -------------------------------------------------------------------- */
+
+.work__media {
+  --rx: 0deg;
+  --ry: 0deg;
+  --px: 0px;
+  --py: 0px;
+  position: relative;
+  display: block;
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.9s var(--ease-out);
+}
+
+.device {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-graphite);
+}
+
+.device img {
+  width: 100%;
+  height: auto;
+}
+
+.device--browser {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.8);
+}
+
+.device__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.9rem;
+  padding-inline: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--c-graphite-2);
+}
+
+.device__bar i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.device__bar span {
+  margin-inline: auto;
+  padding: 0.1rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-ink);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+
+/* A captura acompanha o ponteiro um pouco mais que a moldura: sensação de profundidade */
+.device--browser img {
+  translate: calc(var(--px) * -0.4) calc(var(--py) * -0.4);
+  scale: 1.02;
+  transition: translate 0.9s var(--ease-out);
+}
+
+.device--phone {
+  width: 24%;
+  padding: 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+  background: var(--c-ink);
+  box-shadow: 0 2rem 3rem -1rem rgb(0 0 0 / 0.85);
+}
+
+.device--phone img {
+  border-radius: clamp(0.7rem, 0.4rem + 1vw, 1.4rem);
+}
+
+/* Celular sobreposto ao navegador */
+.work__media > .device--phone:not(.device--solo) {
+  position: absolute;
+  right: -2%;
+  bottom: -12%;
+  translate: var(--px) var(--py);
+  transition: translate 0.9s var(--ease-out), opacity var(--dur-slow), transform var(--dur-reveal) var(--ease-expo);
+}
+
+/* Celular sozinho sobre pedestal */
+.work--tall .work__media {
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 1rem + 5vw, 4rem) var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(60% 45% at 50% 100%, rgb(110 15 36 / 0.35), transparent 70%),
+    var(--bg-raised);
+}
+
+.device--solo {
+  width: min(68%, 18rem);
+  translate: var(--px) var(--py);
+  transition: translate 0.9s var(--ease-out), clip-path 1.3s var(--ease-expo);
+}
+
+/* ---- Texto ---------------------------------------------------------------------- */
+
+.work__info {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.work__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.work__index {
+  color: var(--accent);
+}
+
+.work__status {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.work__title {
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.work__concept {
+  max-width: 38rem;
+  color: var(--fg-muted);
+  line-height: 1.55;
+}
+
+.work__features {
+  display: grid;
+  max-width: 38rem;
+}
+
+.work__features li {
+  display: flex;
+  gap: var(--s-3);
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.work__features li::before {
+  content: "—";
+  color: var(--accent);
+}
+
+.work__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-6);
+  margin-top: var(--s-2);
+}
+
+/* Título acende quando o cursor está sobre a mídia */
+@media (hover: hover) and (pointer: fine) {
+  .work__title {
+    transition: color var(--dur-base);
+  }
+
+  .work:has(.work__media:hover) .work__title {
+    color: var(--accent);
+  }
+}
+
+/* ---- Celular: celulares sobrepostos menores e sem estourar a tela --------------- */
+
+.work--feature .work__media,
+.work--compact .work__media {
+  margin-bottom: 8%;
+}
+
+/* ---- Tablet ------------------------------------------------------------------------ */
+
+@media (min-width: 48rem) {
+  .work--tall,
+  .work--compact {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .work--tall .work__media {
+    padding-block: var(--s-7);
+  }
+}
+
+/* ---- Desktop ------------------------------------------------------------------------- */
+
+@media (min-width: 64rem) {
+  .works {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+
+  .work--feature {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-6);
+    align-items: center;
+  }
+
+  .work--feature .work__media { grid-column: 1 / span 8; margin-bottom: 0; }
+  .work--feature .work__info  { grid-column: 10 / -1; }
+
+  .work--feature.work--reverse .work__media { grid-column: 5 / -1; grid-row: 1; }
+  .work--feature.work--reverse .work__info  { grid-column: 1 / span 3; grid-row: 1; }
+
+  .work--feature.work--reverse .device--phone:not(.device--solo) {
+    right: auto;
+    left: -4%;
+  }
+
+  .work--wide { grid-column: 1 / span 7; }
+  .work--tall { grid-column: 9 / -1; grid-template-columns: 1fr; margin-top: 18%; }
+
+  /* Segundo par invertido: pedestal à esquerda, navegador à direita */
+  .work--tall.work--offset { grid-column: 1 / span 4; margin-top: 0; }
+  .work--tall.work--offset + .work--wide { grid-column: 6 / -1; margin-top: 22%; }
+
+  .work--compact {
+    grid-column: 3 / span 8;
+    grid-template-columns: 7fr 5fr;
+    column-gap: var(--s-7);
+  }
+
+  .work--compact .work__media { margin-bottom: 0; }
+}
+
+@media (min-width: 90rem) {
+  .work--feature .work__info { grid-column: 10 / -1; }
+}

@@ -1,0 +1,327 @@
+/* ==========================================================================
+   tech.css — Tecnologia e arquitetura
+   A pilha de placas repete a linguagem do hero: o que lá era ilustração,
+   aqui vira navegação. Cada placa é uma aba (role="tab").
+   ========================================================================== */
+
+.tech {
+  background:
+    radial-gradient(45% 35% at 100% 0%, rgb(110 15 36 / 0.16), transparent 70%),
+    var(--bg);
+}
+
+.layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+}
+
+.layers > *,
+.practices > * {
+  min-width: 0;
+}
+
+/* ---- Pilha de abas ---------------------------------------------------------------- */
+
+.layers__stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+/* Telas estreitas: a placa sai para o rótulo caber em meia coluna */
+@media (max-width: 25.99rem) {
+  .layer-tab__plate { display: none; }
+  .layer-tab__label { font-size: var(--fs-sm); }
+}
+
+.layer-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 3.25rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  color: var(--fg-muted);
+  text-align: left;
+  transition: color var(--dur-base), border-color var(--dur-base), background-color var(--dur-base);
+}
+
+.layer-tab__plate {
+  flex: none;
+  width: 1.5rem;
+  aspect-ratio: 1.3;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.2rem;
+  background: var(--bg-raised);
+  transform: rotateX(58deg) rotateZ(-42deg);
+  transition: background-color var(--dur-base), border-color var(--dur-base), transform 0.7s var(--ease-expo);
+}
+
+.layer-tab__label {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.layer-tab__label small {
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.layer-tab[aria-selected="true"] {
+  border-color: var(--line-strong);
+  background: var(--bg-raised);
+  color: var(--fg);
+}
+
+.layer-tab[aria-selected="true"] .layer-tab__plate {
+  border-color: var(--c-glow);
+  background: var(--c-wine-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .layer-tab:hover { color: var(--fg); }
+}
+
+/* ---- Painel ------------------------------------------------------------------------ */
+
+.layer-panel {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.layer-panel:focus-visible {
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer-panel.is-entering > * {
+    animation: panel-in 0.7s var(--ease-expo) both;
+  }
+
+  .layer-panel.is-entering > :nth-child(2) { animation-delay: 0.05s; }
+  .layer-panel.is-entering > :nth-child(3) { animation-delay: 0.1s; }
+  .layer-panel.is-entering > :nth-child(4) { animation-delay: 0.15s; }
+}
+
+.layer-panel__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.layer-panel__title span {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.layer-panel > p {
+  max-width: 40rem;
+  color: var(--fg-muted);
+}
+
+.layer-panel p code {
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-raised-2);
+  color: var(--fg);
+  font-size: 0.88em;
+}
+
+.code {
+  margin: 0;
+  padding: var(--s-5);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--c-graphite);
+  color: var(--c-paper);
+  font-size: var(--fs-xs);
+  line-height: 1.75;
+  tab-size: 2;
+}
+
+.code .t { color: var(--c-glow); }
+.code .a { color: #c9b9a6; }
+.code .s { color: var(--c-ash); }
+
+.layer-panel__where {
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+}
+
+.layer-panel__where strong,
+.layer-panel__uses strong {
+  color: var(--fg);
+}
+
+.layer-panel__uses {
+  display: grid;
+}
+
+.layer-panel__uses li {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.layer-panel__uses strong {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Práticas e árvore de arquivos ---------------------------------------------------- */
+
+.practices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  margin-top: clamp(4rem, 2rem + 6vw, 8rem);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--line);
+}
+
+.practices__intro {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+}
+
+.practices__title {
+  font-size: var(--fs-h3);
+  letter-spacing: -0.04em;
+}
+
+.practices__intro p {
+  max-width: 28rem;
+  color: var(--fg-muted);
+}
+
+.practices__list {
+  display: grid;
+}
+
+.practices__list li {
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.practices__list strong {
+  display: block;
+  margin-bottom: var(--s-1);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+.tree {
+  margin: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--c-graphite);
+}
+
+.tree figcaption {
+  margin-bottom: var(--s-4);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tree pre {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--c-paper);
+  font-size: var(--fs-xs);
+  line-height: 1.75;
+}
+
+.tree__dir  { color: var(--c-glow); }
+.tree__note { color: var(--c-ash); }
+
+/* ---- Desktop: pilha isométrica de verdade ---------------------------------------------- */
+
+@media (min-width: 64rem) {
+  .layers {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-8);
+    align-items: center;
+  }
+
+  .layers__stack {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: var(--s-6) 0 var(--s-6) 2.5rem;
+  }
+
+  .layer-tab {
+    min-height: 0;
+    height: 5.5rem;
+    padding: 0;
+    border: 0;
+    background: none !important;
+  }
+
+  .layer-tab__plate {
+    width: 15rem;
+    border-radius: 0.8rem;
+    background: rgb(20 18 19 / 0.85);
+    box-shadow: 0 2rem 2.5rem -1.5rem rgb(0 0 0 / 0.9);
+  }
+
+  .layer-tab__label {
+    position: relative;
+    margin-left: -2rem;
+    padding-left: 2.5rem;
+  }
+
+  .layer-tab__label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  /* A placa selecionada se desloca para fora da pilha */
+  .layer-tab[aria-selected="true"] .layer-tab__plate {
+    transform: translateX(1.25rem) rotateX(58deg) rotateZ(-42deg);
+  }
+
+  .practices {
+    grid-template-columns: 4fr 4fr 4fr;
+    gap: var(--s-7);
+  }
+}

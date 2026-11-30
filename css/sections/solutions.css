@@ -1,0 +1,269 @@
+/* ==========================================================================
+   solutions.css — Soluções e possibilidades (tema claro)
+   As abas formam uma escala, da solução mais direta à mais completa: a
+   própria navegação já comunica a diferença entre as opções. O painel abaixo
+   separa recursos incluídos, opcionais, externos e sob orçamento.
+   ========================================================================== */
+
+.offer {
+  display: grid;
+  gap: var(--s-6);
+}
+
+/* ---- Escala (lista de abas) ------------------------------------------------------ */
+
+.offer__scale {
+  position: relative;
+  display: grid;
+  padding-left: 1.75rem;
+}
+
+/* Linha da escala */
+.offer__scale::before {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 1.4rem;
+  bottom: 3.4rem;
+  width: 1px;
+  background: linear-gradient(var(--line-strong), var(--accent));
+}
+
+.offer__tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-4);
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  text-align: left;
+  transition: color var(--dur-base);
+}
+
+.offer__dot {
+  position: absolute;
+  left: calc(-1.75rem + 0.45rem - 5px);
+  top: 1.35rem;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background-color var(--dur-base), border-color var(--dur-base), transform 0.5s var(--ease-expo);
+}
+
+.offer__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.offer__price {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.offer__tab[aria-selected="true"] {
+  color: var(--fg);
+}
+
+.offer__tab[aria-selected="true"] .offer__dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: scale(1.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .offer__tab:hover { color: var(--fg); }
+  .offer__tab:hover .offer__dot { border-color: var(--fg); }
+}
+
+.offer__axis {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- Legenda ---------------------------------------------------------------------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+  color: var(--fg-muted);
+  font-size: var(--fs-xs);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* ---- Painel ------------------------------------------------------------------------- */
+
+.offer__panel {
+  display: grid;
+  gap: var(--s-7);
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  border-radius: var(--radius-l);
+  background: var(--bg-raised);
+}
+
+.offer__panel:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .offer__panel.is-entering .offer__summary,
+  .offer__panel.is-entering .features__item {
+    animation: panel-in 0.7s var(--ease-expo) both;
+  }
+
+  .offer__panel.is-entering .features__item {
+    animation-delay: calc(var(--i, 0) * 45ms + 80ms);
+  }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+}
+
+.offer__summary {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  justify-items: start;
+}
+
+.offer__title {
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.offer__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.8rem + 3vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.offer__value small {
+  color: var(--fg-muted);
+  font-family: var(--font-text);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.offer__value--quote {
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.offer__desc {
+  max-width: 34rem;
+  color: var(--fg-muted);
+}
+
+.offer__for {
+  max-width: 34rem;
+  font-size: var(--fs-sm);
+}
+
+.offer__for strong {
+  display: block;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.offer__summary .btn {
+  margin-top: var(--s-3);
+}
+
+.features {
+  display: grid;
+  align-content: start;
+}
+
+.features__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.features__item .mark {
+  transform-origin: center;
+  translate: 0 0.05em;
+}
+
+.features__item .mark--ext {
+  transform: rotate(45deg) scale(0.85);
+}
+
+/* ---- Desktop: escala horizontal ------------------------------------------------------ */
+
+@media (min-width: 64rem) {
+  .offer__scale {
+    grid-template-columns: repeat(6, 1fr);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+
+  .offer__scale::before {
+    left: 0;
+    right: 0;
+    top: 0.45rem;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), var(--accent));
+  }
+
+  .offer__tab {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 0 var(--s-4) var(--s-4) 0;
+    border-top: 0;
+  }
+
+  .offer__dot {
+    left: 0;
+    top: calc(-2rem + 0.45rem - 5px);
+  }
+
+  .offer__axis {
+    grid-column: 1 / -1;
+  }
+
+  .offer__panel {
+    grid-template-columns: 5fr 6fr;
+    gap: var(--s-8);
+  }
+}

@@ -1,10 +1,15 @@
 /* ==========================================================================
-   navigation.js — Cabeçalho, menu mobile e destaque da seção atual
+   ui/navigation.js — Cabeçalho, menu e seção atual
 
-   Padrão de módulo: cada arquivo é uma função que se executa na hora e
-   registra sua API em window.SM. Isso dá o isolamento de escopo dos ES
-   Modules, mas funciona também ao abrir o index.html direto do disco
-   (navegadores bloqueiam <script type="module"> em file://).
+   1. Estados do cabeçalho
+      .is-scrolled  fora do topo: ganha fundo
+      .is-hidden    rolando para baixo: recolhe; volta ao subir
+      Nunca recolhe com o menu aberto ou com o foco dentro dele.
+   2. Barra de progresso de leitura (--progress)
+   3. Menu mobile acessível: aria-expanded, `inert` no painel fechado (tira
+      os links da ordem do Tab), foco preso enquanto aberto, Esc fecha.
+   4. Seção atual: aria-current no link correspondente. Seções secundárias
+      apontam para o item do menu ao qual pertencem via data-spy.
    ========================================================================== */
 
 (function (SM) {
@@ -12,44 +17,39 @@
 
   const DESKTOP = window.matchMedia('(min-width: 64rem)');
 
-  /* ---- Barra de progresso de leitura ---------------------------------------- */
+  function initHeaderState(header) {
+    const progress = header.querySelector('[data-progress]');
+    let lastY = window.scrollY;
 
-  function initProgress(header) {
-    const bar = header.querySelector('[data-progress]');
-    if (!bar) return;
-
-    let ticking = false;
-
-    function update() {
+    function update(y) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-      header.style.setProperty('--progress', progress.toFixed(4));
-      ticking = false;
+      if (progress) header.style.setProperty('--progress', max > 0 ? Math.min(y / max, 1).toFixed(4) : 0);
+
+      header.classList.toggle('is-scrolled', y > 24);
+
+      const menuOpen = document.documentElement.classList.contains('menu-open');
+      const focusInside = header.contains(document.activeElement) && document.activeElement !== document.body;
+      const goingDown = y > lastY + 4;
+      const goingUp = y < lastY - 4;
+
+      if (menuOpen || focusInside || y < 400) header.classList.remove('is-hidden');
+      else if (goingDown) header.classList.add('is-hidden');
+      else if (goingUp) header.classList.remove('is-hidden');
+
+      if (goingDown || goingUp) lastY = y;
     }
 
-    // requestAnimationFrame: no máximo uma atualização por quadro, sem travar a rolagem
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(update);
-        }
-      },
-      { passive: true }
-    );
+    // Foco por teclado no cabeçalho (ex.: Shift+Tab) sempre o traz de volta
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 
-    update();
+    SM.scheduler.onScroll(update);
+    update(window.scrollY);
   }
-
-  /* ---- Menu mobile -------------------------------------------------------------
-     Acessibilidade: aria-expanded no botão; `inert` no painel fechado (tira os
-     links da ordem do Tab e dos leitores de tela); Esc fecha; Tab fica preso
-     dentro do menu enquanto ele está aberto.                                    */
 
   function initMenu(header) {
     const nav = header.querySelector('[data-nav]');
     const toggle = header.querySelector('[data-menu-toggle]');
+    const label = header.querySelector('[data-menu-label]');
     if (!nav || !toggle) return;
 
     const isOpen = () => nav.classList.contains('is-open');
@@ -60,6 +60,7 @@
         nav.removeAttribute('inert');
         toggle.setAttribute('aria-expanded', 'false');
         document.documentElement.classList.remove('menu-open');
+        if (label) label.textContent = 'Menu';
       } else {
         nav.toggleAttribute('inert', !isOpen());
       }
@@ -68,7 +69,7 @@
     function setOpen(open, { restoreFocus = true } = {}) {
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      if (label) label.textContent = open ? 'Fechar' : 'Menu';
       document.documentElement.classList.toggle('menu-open', open);
       sync();
 
@@ -82,9 +83,9 @@
 
     toggle.addEventListener('click', () => setOpen(!isOpen()));
 
-    // Clicou num link: fecha o painel e deixa o navegador rolar até a seção
+    // Link escolhido: fecha o painel e deixa o navegador rolar até a seção
     nav.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setOpen(false, { restoreFocus: false });
+      if (event.target.closest('a') && isOpen()) setOpen(false, { restoreFocus: false });
     });
 
     header.addEventListener('keydown', (event) => {
@@ -96,11 +97,7 @@
       }
 
       if (event.key === 'Tab') {
-        const focusable = [
-          header.querySelector('.brand'),
-          ...nav.querySelectorAll('a'),
-          toggle,
-        ].filter(Boolean);
+        const focusable = [header.querySelector('.brand'), ...nav.querySelectorAll('a'), toggle].filter(Boolean);
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
 
@@ -118,8 +115,6 @@
     sync();
   }
 
-  /* ---- Seção atual (scroll spy) ----------------------------------------------- */
-
   function initScrollSpy(header) {
     const links = Array.from(header.querySelectorAll('.primary-nav__link'));
     if (!links.length || !('IntersectionObserver' in window)) return;
@@ -135,25 +130,24 @@
       if (active) active.setAttribute('aria-current', 'true');
     }
 
-    // Faixa fina no meio da tela: a seção "atual" é a que cruza o centro do viewport
+    // Faixa estreita no meio da tela: a seção "atual" é a que cruza o centro
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setCurrent(entry.target.id);
-          else if (current === entry.target.id) setCurrent(null);
+          if (entry.isIntersecting) setCurrent(entry.target.dataset.spy);
         });
       },
       { rootMargin: '-45% 0px -50% 0px' }
     );
 
-    document.querySelectorAll('main > section[id]').forEach((section) => observer.observe(section));
+    document.querySelectorAll('main [data-spy]').forEach((section) => observer.observe(section));
   }
 
   SM.navigation = {
     init() {
       const header = document.querySelector('[data-header]');
       if (!header) return;
-      initProgress(header);
+      initHeaderState(header);
       initMenu(header);
       initScrollSpy(header);
     },

@@ -1,0 +1,129 @@
+/* ==========================================================================
+   contact.css — Encerramento e formulário
+   A aura vinho é o único momento em que a cor da marca ocupa área grande:
+   o fechamento ganha peso visual sem precisar de mais elementos.
+   ========================================================================== */
+
+.contact {
+  overflow: clip;
+  isolation: isolate;
+}
+
+.contact__aura {
+  position: absolute;
+  inset: auto -20% -40% -20%;
+  z-index: -1;
+  height: 90%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(143 23 51 / 0.45), rgb(110 15 36 / 0.12) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact__aura {
+    animation: aura 14s var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes aura {
+  from { transform: translate3d(-6%, 0, 0) scale(1); }
+  to   { transform: translate3d(6%, -6%, 0) scale(1.12); }
+}
+
+.contact__grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.contact__copy {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.contact__title {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.contact__direct {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  justify-self: start;
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 500;
+  transition: border-color var(--dur-base), color var(--dur-base);
+}
+
+.contact__direct .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .contact__direct:hover { border-color: var(--accent); }
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--s-6) var(--s-5);
+  align-content: start;
+  padding: clamp(1.5rem, 1rem + 3vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: rgb(20 18 19 / 0.8);
+}
+
+.contact-form__foot {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  margin-top: var(--s-3);
+}
+
+.contact-form__note {
+  max-width: 30rem;
+  color: var(--fg-muted);
+  font-size: var(--fs-xs);
+}
+
+.form-status {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  padding: var(--s-4);
+  border-left: 2px solid currentColor;
+  background: rgb(241 235 227 / 0.04);
+}
+
+.form-status pre {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  color: var(--fg);
+  font-size: var(--fs-xs);
+  white-space: pre-wrap;
+}
+
+@media (min-width: 48rem) {
+  .contact-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact__grid {
+    grid-template-columns: 5fr 6fr;
+    gap: var(--s-8);
+    align-items: start;
+  }
+}

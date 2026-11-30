@@ -1,0 +1,182 @@
+/* ==========================================================================
+   process.css — Como um projeto ganha forma
+   A linha vertical se preenche conforme a rolagem (--progress, de 0 a 1,
+   escrito por scroll-scenes.js). Cada etapa acende quando a linha a alcança.
+   No desktop, o cabeçalho fica fixo à esquerda com o número da etapa atual.
+   ========================================================================== */
+
+.process {
+  background:
+    radial-gradient(50% 40% at 0% 100%, rgb(110 15 36 / 0.18), transparent 70%),
+    var(--bg);
+}
+
+.process__grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.process__head {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.process__counter {
+  display: none;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin-top: var(--s-6);
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 3rem + 8vw, 12rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+}
+
+.process__counter span {
+  color: var(--fg);
+  -webkit-text-stroke: 0;
+}
+
+.process__counter small {
+  font-size: 0.3em;
+  letter-spacing: -0.03em;
+}
+
+.process__counter.is-ticking span {
+  animation: tick 0.6s var(--ease-expo);
+}
+
+@keyframes tick {
+  from { opacity: 0; transform: translateY(0.25em); }
+}
+
+.steps {
+  --progress: 0;
+  position: relative;
+  display: grid;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s-5);
+  row-gap: var(--s-2);
+  padding: var(--s-6) 0 var(--s-6) 2.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.step:first-child { border-top: 0; }
+
+/* Ponto sobre a linha */
+.step::before {
+  content: "";
+  position: absolute;
+  left: calc(0.6rem - 5px);
+  top: calc(var(--s-6) + 0.55em);
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background-color var(--dur-base), border-color var(--dur-base), box-shadow var(--dur-slow);
+}
+
+.step__num {
+  padding-top: 0.6rem;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.step__title {
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.step__text {
+  grid-column: 2;
+  max-width: 34rem;
+  color: var(--fg-muted);
+}
+
+.steps__track {
+  position: absolute;
+  top: calc(var(--s-6) + 0.55em);
+  bottom: var(--s-6);
+  left: 0.6rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.steps__track span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--c-glow), var(--c-wine-2));
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+}
+
+/* Estados — só com JS e movimento permitido; sem isso, tudo aparece aceso */
+@media (prefers-reduced-motion: no-preference) {
+  .js .step .step__title,
+  .js .step .step__text {
+    opacity: 0.35;
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  .js .step.is-active .step__title,
+  .js .step.is-active .step__text,
+  .js .step.is-done .step__title,
+  .js .step.is-done .step__text {
+    opacity: 1;
+  }
+}
+
+.step.is-active::before,
+.step.is-done::before {
+  border-color: var(--c-glow);
+  background: var(--c-glow);
+}
+
+.step.is-active::before {
+  box-shadow: 0 0 0 6px rgb(226 84 108 / 0.18), 0 0 20px rgb(226 84 108 / 0.6);
+}
+
+.step.is-active .step__num {
+  color: var(--accent);
+}
+
+@media (min-width: 64rem) {
+  .process__grid {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-8);
+  }
+
+  .process__head {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+
+  .process__counter {
+    display: flex;
+  }
+
+  .step {
+    padding-block: var(--s-7);
+  }
+
+  .step::before,
+  .steps__track {
+    top: calc(var(--s-7) + 0.55em);
+  }
+
+  .steps__track {
+    bottom: var(--s-7);
+  }
+}
