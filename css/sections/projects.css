@@ -278,3 +278,33 @@
 @media (min-width: 90rem) {
   .work--feature .work__info { grid-column: 10 / -1; }
 }
+
+/* ---- Rótulo que acompanha o cursor sobre a mídia -------------------------------
+   Pequeno e ao lado da ponta do cursor: indica a ação sem esconder o cursor
+   nem cobrir a captura. Posição via --cx/--cy (pointer.js).                  */
+
+.work__cursor {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(calc(var(--cx, 0px) + 18px), calc(var(--cy, 0px) + 18px), 0) scale(0.6);
+  transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.work__media.is-hovered .work__cursor {
+  opacity: 1;
+  transform: translate3d(calc(var(--cx, 0px) + 18px), calc(var(--cy, 0px) + 18px), 0) scale(1);
+}

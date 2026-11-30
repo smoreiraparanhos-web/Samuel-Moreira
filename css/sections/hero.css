@@ -552,10 +552,10 @@
   .hero__orbit,
   .hero__orbit-dot,
   .stack {
-    top: 46%;
-    right: -1vw;
-    width: min(46vw, 44rem);
-    margin-top: calc(min(46vw, 44rem) / -2);
+    top: 50%;
+    right: 0;
+    width: min(41vw, 40rem);
+    margin-top: calc(min(41vw, 40rem) / -2);
   }
 
   .hero__content {

@@ -1,0 +1,55 @@
+/* ==========================================================================
+   manifesto.css — O sonho, dito em uma frase longa
+   As palavras começam apagadas e acendem conforme a rolagem avança
+   (scroll-scenes.js marca .is-lit). A leitura acompanha o polegar: o
+   visitante literalmente "revela" a ideia. Sem JS ou com movimento
+   reduzido, o texto aparece inteiro.
+   ========================================================================== */
+
+.manifesto {
+  position: relative;
+  padding-block: var(--section-y);
+  background: var(--c-ink);
+}
+
+.manifesto__inner {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.manifesto__text {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 0.9rem + 4.6vw, 6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+
+.manifesto__text .accent-serif {
+  font-weight: 300;
+}
+
+.js .manifesto .mw {
+  opacity: 0.14;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.js .manifesto .mw.is-lit {
+  opacity: 1;
+}
+
+.manifesto__sign {
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 64rem) {
+  .manifesto__inner {
+    padding-left: calc((100% - var(--s-6)) / 5 + var(--s-6));
+  }
+}

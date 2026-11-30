@@ -91,10 +91,75 @@
     window.addEventListener('resize', update, { passive: true });
   }
 
+  /* 3. Manifesto: cada palavra acende quando a rolagem a alcança.
+     O texto é dividido em <span class="mw"> (ocultos para leitores de tela);
+     uma cópia contínua em .visually-hidden é o que eles leem. */
+  function manifestoScene() {
+    const text = document.querySelector('[data-manifesto]');
+    if (!text) return;
+
+    // aria-label não vale em <p>: o texto inteiro fica numa cópia só para leitores de tela
+    const spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    spoken.textContent = text.textContent.replace(/\s+/g, ' ').trim();
+    const words = [];
+    (function wrap(node) {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const fragment = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              fragment.appendChild(document.createTextNode(' '));
+              return;
+            }
+            const span = document.createElement('span');
+            span.className = 'mw';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = part;
+            words.push(span);
+            fragment.appendChild(span);
+          });
+          node.replaceChild(fragment, child);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          wrap(child);
+        }
+      });
+    })(text);
+    text.prepend(spoken);
+
+    if (SM.env.reducedMotion.matches) {
+      words.forEach((word) => word.classList.add('is-lit'));
+      return;
+    }
+
+    let active = false;
+    let lit = -1;
+
+    function update() {
+      if (!active) return;
+      const box = text.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Começa quando o topo do texto chega a 85% da tela; termina quando o fim chega a 45%
+      const progress = clamp((vh * 0.85 - box.top) / (box.height + vh * 0.4), 0, 1);
+      const count = Math.round(progress * words.length);
+      if (count === lit) return;
+      lit = count;
+      words.forEach((word, i) => word.classList.toggle('is-lit', i < count));
+    }
+
+    SM.scheduler.watch(text, (visible) => {
+      active = visible;
+      if (visible) update();
+    }, '10% 0px 10% 0px');
+    SM.scheduler.onScroll(update);
+  }
+
   SM.scrollScenes = {
     init() {
       heroScene();
       processScene();
+      manifestoScene();
     },
   };
 })((window.SM = window.SM || {}));

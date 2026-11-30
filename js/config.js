@@ -31,7 +31,7 @@ window.SM.config = {
   social: {
     instagram: '',
     linkedin: '',
-    github: '',
+    github: 'https://github.com/smoreiraparanhos-web',
   },
 
   /* Status de cada projeto do portfólio. A chave é o data-demo no index.html.

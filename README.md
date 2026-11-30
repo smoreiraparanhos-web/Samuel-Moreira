@@ -18,7 +18,7 @@ Tudo que depende de você está em **`js/config.js`**. Campo vazio = o item corr
 | --- | --- | --- |
 | **Número do WhatsApp** | `whatsappNumber` (ex.: `51999999999`) | Botões levam ao formulário; o formulário monta a mensagem e oferece **copiá-la**, sem fingir envio. **Hoje o site não tem nenhum canal de contato ativo até este campo ser preenchido.** |
 | E-mail | `email` | Bloco de contato do rodapé fica oculto |
-| Redes | `social` | Bloco de redes do rodapé fica oculto |
+| Redes | `social` | Bloco de redes do rodapé fica oculto. O GitHub (`github.com/smoreiraparanhos-web`) já está preenchido |
 | Status dos projetos | `demos` (`'demo'` ou `'delivered'`) | Todos aparecem como "Projeto de portfólio". Use `'delivered'` só para trabalho de fato entregue a um cliente |
 
 Conferir no conteúdo (`index.html`):
@@ -28,10 +28,18 @@ Conferir no conteúdo (`index.html`):
 - **Recursos "opcionais" e "sob orçamento"** nas Soluções (ex.: páginas adicionais, agendamento online, atualização por planilha): foram escritos a partir do que os seus projetos já demonstram. Revise se você quer oferecer cada um.
 - **Barbearia**: o código anterior não tinha endereço cadastrado. Usei `https://smoreiraparanhos-web.github.io/rodriguesthebarber/` (repositório `rodriguesthebarber`, testado: responde 200). Confirme que é o projeto certo.
 
+## Conceito de texto
+
+O fio condutor é **"Você sonha. Eu realizo."**, usado de propósito em só três pontos para não desgastar: o hero (promessa), o manifesto logo abaixo (a frase longa que acende palavra por palavra na rolagem) e o contato ("Seu sonho de ter um site começa com uma boa conversa"). As demais seções falam de forma objetiva sobre serviço, processo e preço.
+
+## Código aberto
+
+Cada um dos 7 projetos tem o link "Ver código" para o repositório público no GitHub, e a seção de Projetos tem um link para o perfil com todos os repositórios. Os outros repositórios da conta (Luna, LS-Store, gas-de-bairro etc.) não aparecem individualmente, por escolha de curadoria.
+
 ## Estrutura
 
 ```
-index.html              conteúdo e semântica (uma página, 11 seções)
+index.html              conteúdo e semântica (uma página, 12 seções)
 css/
   reset.css             normalização e regras de toque
   tokens.css            decisões de design: paleta, tipografia, espaço, movimento, temas
@@ -45,8 +53,8 @@ js/
   core/scheduler.js     um único requestAnimationFrame + observadores compartilhados
   motion/split.js       divide títulos em palavras animáveis (acessível)
   motion/reveal.js      marca o que entrou na tela
-  motion/scroll-scenes.js  hero que se "explode" e linha do processo
-  motion/pointer.js     magnético, inclinação de prévias, profundidade do hero
+  motion/scroll-scenes.js  hero que se "explode", manifesto que acende e linha do processo
+  motion/pointer.js     magnético, inclinação de prévias + rótulo "Abrir projeto", profundidade do hero
   motion/hero-field.js  campo de pontos em canvas (movimento independente)
   motion/loops.js       pausa animações contínuas fora da tela; faixa de segmentos
   ui/navigation.js      cabeçalho, menu mobile, seção atual

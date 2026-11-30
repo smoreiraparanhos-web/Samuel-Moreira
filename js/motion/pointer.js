@@ -34,8 +34,17 @@
 
   function tilt() {
     document.querySelectorAll('[data-tilt]').forEach((el) => {
+      // Rótulo de ação que acompanha o cursor (decorativo: a mídia já é aria-hidden)
+      const label = document.createElement('span');
+      label.className = 'work__cursor';
+      label.innerHTML = 'Abrir projeto <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>';
+      el.appendChild(label);
+
+      el.addEventListener('pointerenter', () => el.classList.add('is-hovered'));
       el.addEventListener('pointermove', (event) => {
         const box = el.getBoundingClientRect();
+        el.style.setProperty('--cx', `${(event.clientX - box.left).toFixed(0)}px`);
+        el.style.setProperty('--cy', `${(event.clientY - box.top).toFixed(0)}px`);
         const x = (event.clientX - box.left) / box.width - 0.5;
         const y = (event.clientY - box.top) / box.height - 0.5;
         el.style.setProperty('--ry', `${(x * 6).toFixed(2)}deg`);
@@ -44,6 +53,7 @@
         el.style.setProperty('--py', `${(y * 14).toFixed(1)}px`);
       });
       el.addEventListener('pointerleave', () => {
+        el.classList.remove('is-hovered');
         ['--rx', '--ry'].forEach((prop) => el.style.setProperty(prop, '0deg'));
         ['--px', '--py'].forEach((prop) => el.style.setProperty(prop, '0px'));
       });
