@@ -15,7 +15,7 @@ window.SM.config = {
      • os botões "Solicitar…" e "Quero algo parecido" levam ao formulário;
      • o formulário valida e monta a mensagem, mas oferece copiá-la em vez
        de abrir o WhatsApp (não existe envio simulado). */
-  whatsappNumber: '',
+  whatsappNumber: '51996263127',
 
   /* Abertura de toda mensagem enviada ao WhatsApp. */
   greeting: 'Olá, Samuel!',

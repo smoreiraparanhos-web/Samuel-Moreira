@@ -16,7 +16,7 @@ Tudo que depende de você está em **`js/config.js`**. Campo vazio = o item corr
 
 | Item | Campo | Enquanto estiver vazio |
 | --- | --- | --- |
-| **Número do WhatsApp** | `whatsappNumber` (ex.: `51999999999`) | Botões levam ao formulário; o formulário monta a mensagem e oferece **copiá-la**, sem fingir envio. **Hoje o site não tem nenhum canal de contato ativo até este campo ser preenchido.** |
+| Número do WhatsApp | `whatsappNumber` (configurado: `51996263127`) | Se esvaziado, botões levam ao formulário e o formulário oferece copiar a mensagem, sem fingir envio |
 | E-mail | `email` | Bloco de contato do rodapé fica oculto |
 | Redes | `social` | Bloco de redes do rodapé fica oculto. O GitHub (`github.com/smoreiraparanhos-web`) já está preenchido |
 | Status dos projetos | `demos` (`'demo'` ou `'delivered'`) | Todos aparecem como "Projeto de portfólio". Use `'delivered'` só para trabalho de fato entregue a um cliente |
@@ -26,7 +26,7 @@ Conferir no conteúdo (`index.html`):
 - **Preços** mantidos do projeto anterior: Site comercial R$ 597, Landing page R$ 397, Kit digital R$ 39 (todos "a partir de"). Catálogo, loja virtual e manutenção aparecem como "sob orçamento" / "sob consulta" porque não havia valor definido.
 - **Kit digital**: o conteúdo ("Material digital pronto para usar", "Orientações de utilização") continua sendo um rascunho herdado. Troque pelo que você realmente entrega.
 - **Recursos "opcionais" e "sob orçamento"** nas Soluções (ex.: páginas adicionais, agendamento online, atualização por planilha): foram escritos a partir do que os seus projetos já demonstram. Revise se você quer oferecer cada um.
-- **Barbearia**: o código anterior não tinha endereço cadastrado. Usei `https://smoreiraparanhos-web.github.io/rodriguesthebarber/` (repositório `rodriguesthebarber`, testado: responde 200). Confirme que é o projeto certo.
+- **Barbearia**: `https://smoreiraparanhos-web.github.io/rodriguesthebarber/` (confirmado pelo autor).
 
 ## Conceito de texto
 
