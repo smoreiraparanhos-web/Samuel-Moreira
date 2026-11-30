@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .about {
-  background: var(--c-graphite);
+  background: var(--c-ink);
 }
 
 .about__grid {
@@ -40,7 +40,7 @@
 }
 
 .monogram__orbit-dash {
-  stroke: rgb(226 84 108 / 0.4);
+  stroke: rgb(227 90 113 / 0.4);
   stroke-dasharray: 1 7;
   transform-box: fill-box;
   transform-origin: center;
@@ -60,7 +60,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--c-ember);
-  box-shadow: 0 0 16px 2px rgb(226 84 108 / 0.6);
+  box-shadow: 0 0 16px 2px rgb(227 90 113 / 0.6);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -103,18 +103,6 @@
   display: grid;
   gap: var(--s-6);
   align-content: start;
-}
-
-.about__bio {
-  display: grid;
-  gap: var(--s-4);
-  max-width: 40rem;
-  font-size: var(--fs-lg);
-  line-height: 1.55;
-}
-
-.about__bio p + p {
-  color: var(--fg-muted);
 }
 
 .commitments {
@@ -162,4 +150,40 @@
   .monogram {
     width: min(30vw, 24rem);
   }
+}
+
+/* Citação: a visão de trabalho em escala editorial, com aspa vinho pendurada */
+.about__quote {
+  position: relative;
+  max-width: 40rem;
+  margin: 0;
+  padding-left: var(--s-6);
+}
+
+.about__quote::before {
+  content: "“";
+  position: absolute;
+  top: -0.15em;
+  left: -0.05em;
+  color: var(--c-red);
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.about__quote p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.about__bio {
+  max-width: 40rem;
+  color: var(--fg-muted);
+  font-size: var(--fs-lg);
+  line-height: 1.55;
 }

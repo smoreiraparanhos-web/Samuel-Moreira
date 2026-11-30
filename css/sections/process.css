@@ -7,7 +7,7 @@
 
 .process {
   background:
-    radial-gradient(50% 40% at 0% 100%, rgb(110 15 36 / 0.18), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgb(142 36 56 / 0.18), transparent 70%),
     var(--bg);
 }
 
@@ -117,7 +117,7 @@
 .steps__track span {
   position: absolute;
   inset: 0;
-  background: linear-gradient(var(--c-glow), var(--c-wine-2));
+  background: linear-gradient(var(--c-glow), var(--c-wine));
   transform: scaleY(var(--progress));
   transform-origin: top;
 }
@@ -145,7 +145,7 @@
 }
 
 .step.is-active::before {
-  box-shadow: 0 0 0 6px rgb(226 84 108 / 0.18), 0 0 20px rgb(226 84 108 / 0.6);
+  box-shadow: 0 0 0 6px rgb(227 90 113 / 0.18), 0 0 20px rgb(227 90 113 / 0.6);
 }
 
 .step.is-active .step__num {

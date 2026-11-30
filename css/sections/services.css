@@ -306,7 +306,7 @@
 [data-active="identity"] .anatomy__page [data-part] { opacity: 1; }
 [data-active="identity"] .anatomy__logo { background: var(--c-glow); outline-color: var(--accent); }
 [data-active="identity"] .anatomy__hero span,
-[data-active="identity"] .anatomy__contact span { background: var(--c-wine-2); }
+[data-active="identity"] .anatomy__contact span { background: var(--c-wine); }
 [data-active="identity"] .anatomy__hero b:first-child { background: var(--c-glow); }
 
 /* Responsiva: a página estreita e as colunas se reorganizam (container query) */
@@ -476,7 +476,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
   background:
-    radial-gradient(70% 60% at 20% 50%, rgb(110 15 36 / 0.25), transparent 70%),
+    radial-gradient(70% 60% at 20% 50%, rgb(142 36 56 / 0.25), transparent 70%),
     var(--bg-raised);
 }
 
@@ -533,7 +533,7 @@
   justify-self: start;
   padding: 0.5rem 0.8rem;
   border-radius: 99px;
-  background: var(--c-wine-2);
+  background: var(--c-wine);
   font-size: 0.625rem;
   font-style: normal;
   font-weight: 600;
@@ -596,7 +596,7 @@
 /* ---- 04 · Personalização ----------------------------------------------------------- */
 
 .custom-demo {
-  --cd-accent: #a3203f;
+  --cd-accent: #8e2438;
   --cd-r: 0.9rem;
   --cd-rb: 99px;
   --cd-font: var(--font-display);
@@ -620,7 +620,7 @@
   padding: clamp(1rem, 0.5rem + 2vw, 1.75rem);
   border-radius: calc(var(--cd-r) * 1.2);
   background: #faf7f2;
-  color: #141213;
+  color: #17171b;
   font-family: var(--cd-font);
   transition: border-radius 0.5s var(--ease-out);
 }
@@ -804,4 +804,133 @@
 /* Item com selo ocupa a largura toda: o selo não espreme o texto */
 .aspects li:has(.aspects__flag) {
   grid-column: 1 / -1;
+}
+
+/* ---- Fatos de cada solução: benefício prático e característica técnica ----
+   Duas linhas com rótulo em mono: o visitante lê o "porquê" e o "como"
+   sem precisar de um parágrafo a mais.                                     */
+
+.service__facts {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+}
+
+.service__facts div {
+  display: grid;
+  gap: var(--s-1);
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--line-strong);
+}
+
+.service__facts div:first-child {
+  border-left-color: var(--c-red);
+}
+
+.service__facts dt {
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.service__facts dd {
+  max-width: 38rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+/* ---- 04 · Loja virtual: o caminho de uma compra -------------------------------
+   As etapas acendem em sequência, em laço; a etapa de pagamento é marcada
+   como serviço externo, porque é isso que ela é.                            */
+
+.checkout {
+  --cycle: 8s;
+  position: relative;
+  padding: clamp(1.5rem, 1rem + 3vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(60% 60% at 85% 20%, rgb(142 36 56 / 0.22), transparent 70%),
+    var(--bg-raised);
+}
+
+.checkout__steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s-4);
+}
+
+.checkout__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: center;
+  column-gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--c-ink);
+}
+
+.checkout__num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+}
+
+.checkout__step b {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.checkout__step i {
+  grid-column: 2;
+  height: 0.3rem;
+  width: 55%;
+  margin-top: 0.4rem;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.checkout__step small {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px dashed var(--fg-muted);
+  border-radius: var(--radius-pill);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+}
+
+.checkout__step--ext {
+  border-style: dashed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .checkout__num {
+    animation: checkout-step var(--cycle) linear infinite;
+  }
+
+  .checkout__step:nth-child(2) .checkout__num { animation-delay: calc(var(--cycle) * -0.75); }
+  .checkout__step:nth-child(3) .checkout__num { animation-delay: calc(var(--cycle) * -0.5); }
+  .checkout__step:nth-child(4) .checkout__num { animation-delay: calc(var(--cycle) * -0.25); }
+}
+
+@keyframes checkout-step {
+  0%, 22%   { border-color: var(--c-red); color: var(--c-paper); background: var(--c-wine); }
+  25%, 100% { border-color: var(--line-strong); color: var(--c-ash); background: transparent; }
 }

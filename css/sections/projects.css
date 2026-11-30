@@ -131,7 +131,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
   background:
-    radial-gradient(60% 45% at 50% 100%, rgb(110 15 36 / 0.35), transparent 70%),
+    radial-gradient(60% 45% at 50% 100%, rgb(142 36 56 / 0.35), transparent 70%),
     var(--bg-raised);
 }
 
@@ -315,4 +315,52 @@
 .work__media.is-hovered .work__cursor {
   opacity: 1;
   transform: translate3d(calc(var(--cx, 0px) + 18px), calc(var(--cy, 0px) + 18px), 0) scale(1);
+}
+
+/* ---- Cor de cada marca ------------------------------------------------------
+   Cada projeto declara --brand com a cor real da sua identidade. Ela aparece
+   só como luz atrás da mídia e no marcador do índice: o projeto ganha a sua
+   atmosfera sem quebrar a paleta do site nem prejudicar a leitura.          */
+
+.work {
+  --brand: var(--c-wine);
+}
+
+.work__media::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6% -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 32%, transparent), transparent);
+  filter: blur(30px);
+  opacity: 0.75;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.work__media {
+  isolation: isolate;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work__media:hover::before {
+    opacity: 1;
+  }
+}
+
+.work__index::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  vertical-align: 0.05em;
+}
+
+.work--tall .work__media {
+  background:
+    radial-gradient(60% 45% at 50% 100%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%),
+    var(--bg-raised);
 }

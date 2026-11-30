@@ -14,7 +14,7 @@
   inset: auto -20% -40% -20%;
   z-index: -1;
   height: 90%;
-  background: radial-gradient(50% 50% at 50% 50%, rgb(143 23 51 / 0.45), rgb(110 15 36 / 0.12) 45%, transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, rgb(181 46 69 / 0.45), rgb(142 36 56 / 0.12) 45%, transparent 70%);
   pointer-events: none;
 }
 
@@ -76,7 +76,7 @@
   padding: clamp(1.5rem, 1rem + 3vw, 3rem);
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  background: rgb(20 18 19 / 0.8);
+  background: rgb(23 23 27 / 0.8);
 }
 
 .contact-form__foot {
@@ -98,7 +98,7 @@
   justify-items: start;
   padding: var(--s-4);
   border-left: 2px solid currentColor;
-  background: rgb(241 235 227 / 0.04);
+  background: rgb(245 244 241 / 0.04);
 }
 
 .form-status pre {
