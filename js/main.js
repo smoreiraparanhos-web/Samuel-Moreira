@@ -1,7 +1,17 @@
 /* ==========================================================================
    main.js — Ponto de entrada. Só orquestra: cada módulo cuida de si.
-   A ordem importa: os títulos são divididos em palavras antes de a
-   revelação começar a observá-los.
+
+   Três momentos, para não travar o primeiro carregamento:
+   1. Imediato: o que o visitante pode usar no primeiro segundo (menu,
+      botões de contato, formulário).
+   2. Ocioso: o que vive abaixo da dobra ou é animação (revelações, cenas
+      de rolagem, abas, FAQ, demonstrações). Roda quando o navegador está
+      livre, ou em no máximo 1,2 s. Sem JS essas partes já funcionam no modo
+      estático, então ninguém espera por elas.
+   3. Depois do load: o campo de pontos do hero, puramente decorativo.
+
+   A ordem dentro do bloco ocioso importa: os títulos são divididos em
+   palavras antes de a revelação começar a observá-los.
    ========================================================================== */
 
 (function (SM) {
@@ -22,19 +32,35 @@
     }
   }
 
-  function start() {
+  const idle = (fn, timeout) =>
+    'requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout }) : window.setTimeout(fn, 1);
+
+  function critical() {
     setYear();
+    run('navigation', () => SM.navigation.init());
+    run('contact', () => SM.contact.init());
+  }
+
+  function deferred() {
     run('split', () => SM.split.init());
     run('reveal', () => SM.reveal.init());
     run('scroll-scenes', () => SM.scrollScenes.init());
-    run('hero-field', () => SM.heroFieldInit());
-    run('pointer', () => SM.pointer.init());
     run('loops', () => SM.loops.init());
-    run('navigation', () => SM.navigation.init());
+    run('pointer', () => SM.pointer.init());
     run('tabs', () => SM.tabs.init());
     run('faq', () => SM.faq.init());
     run('demos', () => SM.demos.init());
-    run('contact', () => SM.contact.init());
+  }
+
+  function decorative() {
+    idle(() => run('hero-field', () => SM.heroFieldInit()), 2000);
+  }
+
+  function start() {
+    critical();
+    idle(deferred, 1200);
+    if (document.readyState === 'complete') decorative();
+    else window.addEventListener('load', decorative, { once: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

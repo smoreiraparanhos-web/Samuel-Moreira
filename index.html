@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <title>Samuel Moreira — Você sonha, eu realizo | Sites, lojas virtuais e landing pages</title>
-  <meta name="description" content="Você sonha com um site, eu realizo. Sites institucionais, lojas virtuais, catálogos digitais e landing pages sob medida, com identidade própria e funcionamento real.">
+  <title>Samuel Moreira | Sites, lojas virtuais e landing pages</title>
+  <meta name="description" content="Sites, lojas virtuais, catálogos digitais e landing pages sob medida, com identidade própria, código organizado e atendimento direto com o desenvolvedor.">
   <meta name="author" content="Samuel Moreira">
   <meta name="theme-color" content="#0b0b0d">
   <meta name="color-scheme" content="dark">
+  <!-- Segurança. O GitHub Pages não permite cabeçalhos HTTP próprios; a meta tag cobre o que dá:
+       só recursos do próprio site, nenhum script de terceiros e o script inline liberado por hash
+       (recalculado pelo npm run build). frame-ancestors não funciona em meta tag. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PDcrBnDa5Fp2/13ce5gQbBqsJn1+NZTcth4tVjtW/DA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://smoreiraparanhos-web.github.io/Samuel-Moreira/">
 
   <meta property="og:type" content="website">
@@ -27,24 +32,8 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
-  <!-- Ordem: fundação → movimento → componentes → seções. Cada seção carrega os próprios breakpoints. -->
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/sections/header.css">
-  <link rel="stylesheet" href="css/sections/hero.css">
-  <link rel="stylesheet" href="css/sections/manifesto.css">
-  <link rel="stylesheet" href="css/sections/services.css">
-  <link rel="stylesheet" href="css/sections/projects.css">
-  <link rel="stylesheet" href="css/sections/process.css">
-  <link rel="stylesheet" href="css/sections/differentials.css">
-  <link rel="stylesheet" href="css/sections/solutions.css">
-  <link rel="stylesheet" href="css/sections/about.css">
-  <link rel="stylesheet" href="css/sections/faq.css">
-  <link rel="stylesheet" href="css/sections/contact.css">
-  <link rel="stylesheet" href="css/sections/footer.css">
+  <!-- Um único CSS gerado por tools/build.mjs a partir de css/ (fontes organizadas por seção). -->
+  <link rel="stylesheet" href="css/site.min.css?v=4b2794b706">
 
   <script type="application/ld+json">
   {
@@ -53,7 +42,10 @@
     "name": "Samuel Moreira — Soluções Digitais",
     "url": "https://smoreiraparanhos-web.github.io/Samuel-Moreira/",
     "description": "Desenvolvimento de sites institucionais, lojas virtuais, catálogos digitais e landing pages.",
+    "image": "https://smoreiraparanhos-web.github.io/Samuel-Moreira/assets/images/og-image.png",
+    "telephone": "+55 51 99626-3127",
     "founder": { "@type": "Person", "name": "Samuel Moreira" },
+    "sameAs": ["https://github.com/smoreiraparanhos-web"],
     "serviceType": [
       "Sites institucionais",
       "Lojas virtuais e catálogos digitais",
@@ -68,7 +60,7 @@
   <script>
     document.documentElement.classList.add('js');
     if (/^https?:$/.test(location.protocol)) {
-      ['bricolage-grotesque-opsz', 'geist', 'newsreader-italic-display'].forEach(function (name) {
+      ['bricolage-grotesque-display', 'geist', 'newsreader-italic-display'].forEach(function (name) {
         var link = document.createElement('link');
         link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = '';
         link.href = 'assets/fonts/' + name + '.woff2';
@@ -91,12 +83,13 @@
   <!-- ====================================================== CABEÇALHO -->
   <header class="site-header" data-header>
     <div class="site-header__bar container">
-      <a class="brand" href="#inicio" aria-label="Samuel Moreira — Soluções Digitais, voltar ao início">
+      <a class="brand" href="#inicio">
         <span class="brand__mark" aria-hidden="true">sm<i></i></span>
         <span class="brand__text">
           <span class="brand__name">Samuel Moreira</span>
           <span class="brand__sig">Soluções Digitais</span>
         </span>
+        <span class="visually-hidden">, voltar ao início</span>
       </a>
 
       <nav class="primary-nav" id="menu" aria-label="Principal" data-nav>
@@ -239,11 +232,11 @@
               <div class="device device--browser" data-reveal="mask">
                 <span class="device__bar"><i></i><i></i><i></i><span>Locomotiva-bebidas</span></span>
                 <div class="device__screen" data-scrub>
-                  <img src="assets/images/projects/locomotiva-scroll.webp" width="1200" height="2700" loading="lazy" decoding="async" alt="">
+                  <img src="assets/images/projects/locomotiva-scroll-600.webp" srcset="assets/images/projects/locomotiva-scroll-600.webp 600w, assets/images/projects/locomotiva-scroll-800.webp 800w, assets/images/projects/locomotiva-scroll.webp 1200w" sizes="(min-width: 64rem) 58vw, calc(100vw - 2rem)" width="1200" height="2700" loading="lazy" decoding="async" alt="">
                 </div>
               </div>
               <div class="device device--phone" data-reveal="rise">
-                <img src="assets/images/projects/locomotiva-mobile.webp" width="520" height="1125" loading="lazy" decoding="async" alt="">
+                <img src="assets/images/projects/locomotiva-mobile-260.webp" srcset="assets/images/projects/locomotiva-mobile-260.webp 260w, assets/images/projects/locomotiva-mobile.webp 520w" sizes="(min-width: 64rem) 13vw, 24vw" width="520" height="1125" loading="lazy" decoding="async" alt="">
               </div>
             </a>
             <div class="work__info">
@@ -269,7 +262,7 @@
               <div class="device device--browser" data-reveal="mask">
                 <span class="device__bar"><i></i><i></i><i></i><span>mare-de-essencias</span></span>
                 <div class="device__screen" data-scrub>
-                  <img src="assets/images/projects/mare-scroll.webp" width="1200" height="2700" loading="lazy" decoding="async" alt="">
+                  <img src="assets/images/projects/mare-scroll-600.webp" srcset="assets/images/projects/mare-scroll-600.webp 600w, assets/images/projects/mare-scroll-800.webp 800w, assets/images/projects/mare-scroll.webp 1200w" sizes="(min-width: 64rem) 58vw, calc(100vw - 2rem)" width="1200" height="2700" loading="lazy" decoding="async" alt="">
                 </div>
               </div>
             </a>
@@ -293,7 +286,7 @@
           <article class="work work--tall" data-demo="acsa" style="--brand:#e8b4c2" aria-labelledby="w-acsa">
             <a class="work__media" href="https://smoreiraparanhos-web.github.io/Acsa/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-tilt>
               <div class="device device--phone device--solo" data-reveal="mask">
-                <img src="assets/images/projects/acsa-mobile.webp" width="520" height="1125" loading="lazy" decoding="async" alt="">
+                <img src="assets/images/projects/acsa-mobile-260.webp" srcset="assets/images/projects/acsa-mobile-260.webp 260w, assets/images/projects/acsa-mobile.webp 520w" sizes="(min-width: 48rem) 18rem, 60vw" width="520" height="1125" loading="lazy" decoding="async" alt="">
               </div>
             </a>
             <div class="work__info">
@@ -318,11 +311,11 @@
               <div class="device device--browser" data-reveal="mask">
                 <span class="device__bar"><i></i><i></i><i></i><span>rodriguesthebarber</span></span>
                 <div class="device__screen" data-scrub>
-                  <img src="assets/images/projects/barber-scroll.webp" width="1200" height="2700" loading="lazy" decoding="async" alt="">
+                  <img src="assets/images/projects/barber-scroll-600.webp" srcset="assets/images/projects/barber-scroll-600.webp 600w, assets/images/projects/barber-scroll-800.webp 800w, assets/images/projects/barber-scroll.webp 1200w" sizes="(min-width: 64rem) 58vw, calc(100vw - 2rem)" width="1200" height="2700" loading="lazy" decoding="async" alt="">
                 </div>
               </div>
               <div class="device device--phone" data-reveal="rise">
-                <img src="assets/images/projects/barber-mobile.webp" width="520" height="1125" loading="lazy" decoding="async" alt="">
+                <img src="assets/images/projects/barber-mobile-260.webp" srcset="assets/images/projects/barber-mobile-260.webp 260w, assets/images/projects/barber-mobile.webp 520w" sizes="(min-width: 64rem) 13vw, 24vw" width="520" height="1125" loading="lazy" decoding="async" alt="">
               </div>
             </a>
             <div class="work__info">
@@ -345,7 +338,7 @@
           <article class="work work--tall work--offset" data-demo="colher-de-prosa" style="--brand:#b0603f" aria-labelledby="w-colher">
             <a class="work__media" href="https://smoreiraparanhos-web.github.io/Colher-de-prosa/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-tilt>
               <div class="device device--phone device--solo" data-reveal="mask">
-                <img src="assets/images/projects/colher-mobile.webp" width="520" height="1125" loading="lazy" decoding="async" alt="">
+                <img src="assets/images/projects/colher-mobile-260.webp" srcset="assets/images/projects/colher-mobile-260.webp 260w, assets/images/projects/colher-mobile.webp 520w" sizes="(min-width: 48rem) 18rem, 60vw" width="520" height="1125" loading="lazy" decoding="async" alt="">
               </div>
             </a>
             <div class="work__info">
@@ -370,7 +363,7 @@
               <div class="device device--browser" data-reveal="mask">
                 <span class="device__bar"><i></i><i></i><i></i><span>eletr-nicos-perfumes</span></span>
                 <div class="device__screen" data-scrub>
-                  <img src="assets/images/projects/bm-scroll.webp" width="1200" height="2700" loading="lazy" decoding="async" alt="">
+                  <img src="assets/images/projects/bm-scroll-600.webp" srcset="assets/images/projects/bm-scroll-600.webp 600w, assets/images/projects/bm-scroll-800.webp 800w, assets/images/projects/bm-scroll.webp 1200w" sizes="(min-width: 64rem) 58vw, calc(100vw - 2rem)" width="1200" height="2700" loading="lazy" decoding="async" alt="">
                 </div>
               </div>
             </a>
@@ -396,11 +389,11 @@
               <div class="device device--browser" data-reveal="mask">
                 <span class="device__bar"><i></i><i></i><i></i><span>jmacai</span></span>
                 <div class="device__screen" data-scrub>
-                  <img src="assets/images/projects/jm-scroll.webp" width="1200" height="2700" loading="lazy" decoding="async" alt="">
+                  <img src="assets/images/projects/jm-scroll-600.webp" srcset="assets/images/projects/jm-scroll-600.webp 600w, assets/images/projects/jm-scroll-800.webp 800w, assets/images/projects/jm-scroll.webp 1200w" sizes="(min-width: 64rem) 58vw, calc(100vw - 2rem)" width="1200" height="2700" loading="lazy" decoding="async" alt="">
                 </div>
               </div>
               <div class="device device--phone" data-reveal="rise">
-                <img src="assets/images/projects/jm-mobile.webp" width="520" height="1125" loading="lazy" decoding="async" alt="">
+                <img src="assets/images/projects/jm-mobile-260.webp" srcset="assets/images/projects/jm-mobile-260.webp 260w, assets/images/projects/jm-mobile.webp 520w" sizes="(min-width: 64rem) 13vw, 24vw" width="520" height="1125" loading="lazy" decoding="async" alt="">
               </div>
             </a>
             <div class="work__info">
@@ -1102,22 +1095,9 @@
     </div>
   </footer>
 
-  <!-- Scripts clássicos (sem ES modules) para funcionar também ao abrir o arquivo direto. A ordem importa:
-       config → core → motion → ui → main. Todos com defer: não bloqueiam a renderização. -->
-  <script src="js/config.js" defer></script>
-  <script src="js/core/env.js" defer></script>
-  <script src="js/core/scheduler.js" defer></script>
-  <script src="js/motion/split.js" defer></script>
-  <script src="js/motion/reveal.js" defer></script>
-  <script src="js/motion/scroll-scenes.js" defer></script>
-  <script src="js/motion/pointer.js" defer></script>
-  <script src="js/motion/hero-field.js" defer></script>
-  <script src="js/motion/loops.js" defer></script>
-  <script src="js/ui/navigation.js" defer></script>
-  <script src="js/ui/tabs.js" defer></script>
-  <script src="js/ui/faq.js" defer></script>
-  <script src="js/ui/demos.js" defer></script>
-  <script src="js/ui/contact.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <!-- config.js: dados editáveis (WhatsApp, redes), fora do pacote para continuar legível.
+       site.min.js: todo o resto, gerado por tools/build.mjs. Ambos com defer: não bloqueiam a página. -->
+  <script src="js/config.js?v=7460636ed2" defer></script>
+  <script src="js/site.min.js?v=a5b1a2756c" defer></script>
 </body>
 </html>

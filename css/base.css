@@ -7,12 +7,14 @@
    inclui todos os acentos do português. Sem requisição a terceiros: mais
    rápido e sem envio de dados do visitante ao Google (LGPD).                */
 
+/* Títulos: pesos 400–700 e tamanho óptico fixado em 72 (77 KB → 30 KB). O
+   tamanho óptico variável quase não muda o desenho nas escalas usadas aqui. */
 @font-face {
   font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../assets/fonts/bricolage-grotesque-opsz.woff2") format("woff2");
+  src: url("../assets/fonts/bricolage-grotesque-display.woff2") format("woff2");
 }
 
 @font-face {
