@@ -1,0 +1,150 @@
+/* ==========================================================================
+   variables.css — Design tokens
+   Tudo que é decisão de design (cor, tipografia, espaço, movimento) nasce aqui.
+   Os demais arquivos só consomem estes tokens; nunca repetem valores soltos.
+   ========================================================================== */
+
+:root {
+  /* ---- Paleta do briefing ------------------------------------------------ */
+  --c-ink: #101010;       /* preto profundo */
+  --c-paper: #ffffff;     /* branco */
+  --c-wine: #8f1833;      /* vermelho vinho */
+  --c-signal: #c92b45;    /* vermelho de destaque */
+  --c-ash: #a5a5a5;       /* cinza secundário */
+  --c-surface: #1c1c1c;   /* cinza de superfície */
+
+  /* ---- Derivados (só para garantir contraste AA) ------------------------- */
+  --c-signal-bright: #e5566b; /* o vermelho de destaque, legível como texto sobre preto */
+  --c-ash-deep: #5c5c5c;      /* o cinza secundário, legível como texto sobre branco */
+  --c-paper-soft: #f4f4f4;    /* superfície sobre fundo branco */
+
+  /* ---- Tipografia -------------------------------------------------------- */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-h3: clamp(1.45rem, 1.15rem + 1.1vw, 2.1rem);
+  --fs-h2: clamp(2.15rem, 1.3rem + 3.4vw, 4.25rem);
+  --fs-hero: clamp(2.5rem, 1.3rem + 4.1vw, 4.6rem);
+  --fs-price: clamp(2.6rem, 2rem + 2vw, 3.75rem);
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+
+  /* ---- Espaço ------------------------------------------------------------ */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  --section-y: clamp(4.5rem, 2.5rem + 8vw, 9rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
+  --container: 80rem;
+  --measure: 38rem;
+  --header-h: 4.25rem;
+
+  /* ---- Forma ------------------------------------------------------------- */
+  --radius-s: 0.5rem;
+  --radius-m: 1rem;
+  --radius-l: 1.5rem;
+  --radius-pill: 999px;
+
+  /* ---- Movimento --------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.16s;
+  --dur-base: 0.3s;
+  --dur-slow: 0.8s;
+
+  /* ---- Camadas ----------------------------------------------------------- */
+  --z-header: 50;
+}
+
+/* ==========================================================================
+   Temas de seção
+   Cada <section data-theme="..."> redefine os tokens semânticos abaixo.
+   Os componentes usam apenas --bg, --fg, --fg-muted etc.; por isso o mesmo
+   botão ou lista funciona em fundo escuro, claro ou vinho sem CSS extra.
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --bg: var(--c-ink);
+  --bg-raised: var(--c-surface);
+  --fg: var(--c-paper);
+  --fg-muted: var(--c-ash);
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.32);
+  --accent: var(--c-signal-bright);
+
+  --btn-bg: var(--c-signal);
+  --btn-fg: var(--c-paper);
+  --btn-hover-bg: var(--c-wine);
+  --btn-hover-fg: var(--c-paper);
+  --ghost-border: rgb(255 255 255 / 0.4);
+  --ghost-hover-bg: var(--c-paper);
+  --ghost-hover-fg: var(--c-ink);
+}
+
+[data-theme="surface"] {
+  --bg: var(--c-surface);
+  --bg-raised: var(--c-ink);
+  --fg: var(--c-paper);
+  --fg-muted: var(--c-ash);
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.32);
+  --accent: var(--c-signal-bright);
+
+  --btn-bg: var(--c-signal);
+  --btn-fg: var(--c-paper);
+  --btn-hover-bg: var(--c-wine);
+  --btn-hover-fg: var(--c-paper);
+  --ghost-border: rgb(255 255 255 / 0.4);
+  --ghost-hover-bg: var(--c-paper);
+  --ghost-hover-fg: var(--c-ink);
+}
+
+[data-theme="light"] {
+  --bg: var(--c-paper);
+  --bg-raised: var(--c-paper-soft);
+  --fg: var(--c-ink);
+  --fg-muted: var(--c-ash-deep);
+  --line: rgb(16 16 16 / 0.14);
+  --line-strong: rgb(16 16 16 / 0.4);
+  --accent: var(--c-signal);
+
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paper);
+  --btn-hover-bg: var(--c-signal);
+  --btn-hover-fg: var(--c-paper);
+  --ghost-border: rgb(16 16 16 / 0.4);
+  --ghost-hover-bg: var(--c-ink);
+  --ghost-hover-fg: var(--c-paper);
+}
+
+[data-theme="wine"] {
+  --bg: var(--c-wine);
+  --bg-raised: rgb(16 16 16 / 0.2);
+  --fg: var(--c-paper);
+  --fg-muted: rgb(255 255 255 / 0.8);
+  --line: rgb(255 255 255 / 0.28);
+  --line-strong: rgb(255 255 255 / 0.6);
+  --accent: var(--c-paper);
+
+  --btn-bg: var(--c-paper);
+  --btn-fg: var(--c-ink);
+  --btn-hover-bg: var(--c-ink);
+  --btn-hover-fg: var(--c-paper);
+  --ghost-border: rgb(255 255 255 / 0.6);
+  --ghost-hover-bg: var(--c-paper);
+  --ghost-hover-fg: var(--c-wine);
+}

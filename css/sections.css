@@ -1,0 +1,619 @@
+/* ==========================================================================
+   sections.css — Composição de cada seção (base = mobile)
+   Os ajustes para telas maiores ficam em responsive.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   01 · Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh; /* svh: nunca estoura com a barra de endereço visível */
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top) + var(--s-7));
+  padding-bottom: var(--s-8);
+  overflow: clip;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Um único foco de cor atrás do palco: dá profundidade sem virar gradiente decorativo */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 38%;
+  right: -35vw;
+  width: 90vw;
+  max-width: 62rem;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(143 24 51 / 0.5), transparent);
+  pointer-events: none;
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  gap: var(--s-8);
+  width: min(100% - 2 * var(--gutter), var(--container));
+}
+
+.masthead {
+  display: grid;
+  gap: 0.2em;
+  margin-bottom: var(--s-6);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.masthead__sig {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  color: var(--c-signal-bright);
+}
+
+.masthead__sig::before {
+  content: "";
+  width: 1.9em;
+  height: 2px;
+  background: currentColor;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin-top: var(--s-5);
+  color: var(--fg-muted);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+/* ==========================================================================
+   02 · Serviços
+   ========================================================================== */
+
+.service-list {
+  display: grid;
+  gap: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+.service {
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+.service__title {
+  font-size: var(--fs-h3);
+  line-height: 1.08;
+}
+
+.service__desc {
+  max-width: 34rem;
+  margin-top: var(--s-3);
+  font-size: var(--fs-lg);
+  line-height: 1.45;
+}
+
+.service__fit {
+  max-width: 32rem;
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.service__fit strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   03 · Soluções prontas
+   ========================================================================== */
+
+.catalog {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.ficha {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--bg-raised);
+}
+
+.ficha__img {
+  width: 100%;
+  height: auto;
+  background: var(--c-ink);
+}
+
+.ficha__body {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+.ficha__name {
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+}
+
+.ficha__price {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ficha__from {
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.ficha__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-price);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.ficha__desc {
+  color: var(--fg-muted);
+}
+
+.ficha__label {
+  margin-top: var(--s-2);
+  font-family: var(--font-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.ficha__list {
+  margin-top: calc(var(--s-2) * -1);
+  border-bottom: 1px solid var(--line);
+}
+
+.ficha__list li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.ficha__for {
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.ficha__for strong {
+  color: var(--fg);
+}
+
+.ficha .btn {
+  justify-self: start;
+  margin-top: var(--s-2);
+}
+
+/* ==========================================================================
+   04 · Demonstrações
+   Capas tipográficas: não simulam capturas de tela de projetos reais.
+   ========================================================================== */
+
+.demo-grid {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-height: 21rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--bg-raised);
+}
+
+.demo--wine {
+  --fg-muted: rgb(255 255 255 / 0.84);
+  --line: rgb(255 255 255 / 0.3);
+  border-color: transparent;
+  background: var(--c-wine);
+}
+
+.demo--surface {
+  background: var(--c-surface);
+}
+
+.demo--ink {
+  border-color: var(--line-strong);
+  background: var(--c-ink);
+}
+
+.demo__type {
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.demo__name {
+  margin-top: auto;
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 3.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.demo__desc {
+  max-width: 30rem;
+  color: var(--fg-muted);
+}
+
+.demo__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.demo__status {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.demo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+
+.demo__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition:
+    text-decoration-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .demo__link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   05 · Como funciona (linha do tempo que se desenha ao entrar na tela)
+   ========================================================================== */
+
+.steps {
+  position: relative;
+  display: grid;
+  gap: var(--s-7);
+  padding-left: 2.25rem;
+  --draw-from: scaleY(0);
+}
+
+.steps::before,
+.steps::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.4rem;
+  width: 2px;
+  transform-origin: 50% 0;
+}
+
+.steps::before {
+  background: var(--line);
+}
+
+.steps::after {
+  background: var(--fg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .steps::after {
+    transform: var(--draw-from);
+    transition: transform 1.8s var(--ease-in-out);
+  }
+
+  .js .steps.is-visible::after {
+    transform: none;
+  }
+}
+
+.step {
+  position: relative;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: -2.25rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.step__num {
+  display: block;
+  color: rgb(16 16 16 / 0.38);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2.4rem + 4.4vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.step__title {
+  margin-top: var(--s-3);
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+}
+
+.step__dot {
+  color: var(--c-ink);
+}
+
+.step__text {
+  max-width: 22rem;
+  margin-top: var(--s-2);
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   06 · Continuidade e manutenção
+   ========================================================================== */
+
+.maint__grid {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.maint__note {
+  max-width: 32rem;
+  margin: var(--s-5) 0 var(--s-6);
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--c-signal);
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.maint__list {
+  border-top: 1px solid var(--line);
+}
+
+.maint__item {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.maint__name {
+  font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.maint__text {
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   07 · Sobre
+   ========================================================================== */
+
+.about__grid {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.about__mark {
+  container-type: inline-size;
+  display: grid;
+  place-content: center;
+  max-width: 22rem;
+  aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius-l);
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.about__mark-text {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 54cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.about__mark-dot {
+  display: block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  background: var(--c-signal);
+}
+
+.section-title--long {
+  max-width: 22ch;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.about__bio {
+  max-width: 36rem;
+  margin-top: var(--s-5);
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+}
+
+.about__direct {
+  max-width: 36rem;
+  margin-top: var(--s-4);
+  color: var(--fg-muted);
+}
+
+.pillars {
+  display: grid;
+  margin-top: var(--s-7);
+  border-top: 1px solid var(--line);
+}
+
+.pillar {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pillar dt {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pillar dd {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   08 · Chamada final
+   ========================================================================== */
+
+.cta__grid {
+  display: grid;
+  gap: var(--s-7);
+  align-items: start;
+}
+
+/* ==========================================================================
+   09 · Rodapé
+   ========================================================================== */
+
+.site-footer {
+  padding-top: var(--s-9);
+  padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--s-7);
+  padding-bottom: var(--s-8);
+}
+
+.site-footer__name {
+  max-width: 13ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.site-footer__tag {
+  margin-top: var(--s-3);
+  color: var(--fg-muted);
+}
+
+.site-footer__title {
+  margin-bottom: var(--s-3);
+  color: var(--fg-muted);
+  font-family: var(--font-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.site-footer ul {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.site-footer ul a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding-block: 0.2rem;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer ul a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-footer__top {
+  padding-block: 0.4rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+}

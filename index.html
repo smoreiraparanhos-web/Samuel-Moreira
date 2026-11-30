@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Samuel Moreira — Soluções Digitais | Sites, lojas virtuais e landing pages</title>
+  <meta name="description" content="Desenvolvimento de sites, lojas virtuais, landing pages e soluções digitais para negócios que querem apresentar produtos, serviços e ideias de forma profissional.">
+  <meta name="author" content="Samuel Moreira">
+  <meta name="theme-color" content="#101010">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Compartilhamento. Antes de publicar: troque og:image e og:url por endereços absolutos (ver README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Samuel Moreira — Soluções Digitais">
+  <meta property="og:title" content="Samuel Moreira — Soluções Digitais">
+  <meta property="og:description" content="Sites, lojas virtuais, landing pages e soluções digitais para negócios que querem uma presença online à altura das suas ideias.">
+  <meta property="og:image" content="assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Samuel Moreira — Soluções Digitais">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/mockups.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Samuel Moreira — Soluções Digitais",
+    "description": "Desenvolvimento de sites, lojas virtuais, landing pages e soluções digitais para negócios.",
+    "founder": { "@type": "Person", "name": "Samuel Moreira" },
+    "serviceType": [
+      "Sites institucionais",
+      "Lojas virtuais e catálogos digitais",
+      "Landing pages",
+      "Personalização e implantação de estruturas digitais"
+    ]
+  }
+  </script>
+
+  <!-- 1) Marca o documento como "com JS" antes da primeira pintura: os estilos de animação só valem se o script rodar.
+       2) Pré-carrega as fontes só em http(s). Em file:// (abrir o arquivo com duplo clique) o navegador bloqueia
+          o pré-carregamento com CORS e sujaria o console; lá as fontes carregam normalmente pelo CSS. -->
+  <script>
+    document.documentElement.classList.add('js');
+    if (/^https?:$/.test(location.protocol)) {
+      ['bricolage-grotesque-opsz', 'geist'].forEach(function (name) {
+        var link = document.createElement('link');
+        link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = '';
+        link.href = 'assets/fonts/' + name + '.woff2';
+        document.head.appendChild(link);
+      });
+    }
+  </script>
+</head>
+
+<body data-theme="dark">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Ícones inline: funcionam em qualquer hospedagem e também abrindo o arquivo direto no navegador. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-external" viewBox="0 0 16 16">
+      <path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ====================================================== CABEÇALHO -->
+  <header class="site-header" data-header>
+    <div class="site-header__bar container">
+      <a class="brand" href="#topo" aria-label="Samuel Moreira — Soluções Digitais, voltar ao início">
+        <span class="brand__mark" aria-hidden="true">sm<i></i></span>
+        <span class="brand__text">
+          <span class="brand__name">Samuel Moreira</span>
+          <span class="brand__sig">Soluções Digitais</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="menu" aria-label="Principal" data-nav>
+        <ul class="primary-nav__list" role="list">
+          <li><a class="primary-nav__link" href="#servicos">Serviços</a></li>
+          <li><a class="primary-nav__link" href="#solucoes">Soluções</a></li>
+          <li><a class="primary-nav__link" href="#demonstracoes">Demonstrações</a></li>
+          <li><a class="primary-nav__link" href="#como-funciona">Como funciona</a></li>
+          <li><a class="primary-nav__link" href="#sobre">Sobre</a></li>
+        </ul>
+        <a class="btn btn--primary primary-nav__cta" href="#contato">Solicitar projeto</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-menu-toggle>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+    </div>
+    <div class="site-header__progress" aria-hidden="true" data-progress></div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ====================================================== 01 · HERO -->
+    <section class="hero" id="topo" data-theme="dark" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+
+        <div class="hero__copy">
+          <p class="masthead" data-intro style="--i:0">
+            <span class="masthead__name">Samuel Moreira</span>
+            <span class="masthead__sig">Soluções Digitais</span>
+          </p>
+          <h1 class="hero__title" id="hero-title" data-intro style="--i:1">Seu negócio merece uma presença digital à altura das suas ideias.</h1>
+          <p class="hero__lead" data-intro style="--i:2">Desenvolvimento de sites, lojas virtuais e soluções digitais para negócios que desejam apresentar seus produtos, serviços e ideias de maneira profissional.</p>
+          <div class="hero__actions" data-intro style="--i:3">
+            <a class="btn btn--primary" href="#servicos">Conhecer soluções</a>
+            <a class="btn btn--ghost" href="#contato">Solicitar um projeto</a>
+          </div>
+        </div>
+
+        <!-- Composição: navegador + celular + código. Tudo é HTML/CSS (sem imagens). -->
+        <div class="hero__stage stage" data-stage data-view="site">
+          <div class="stage__browser mock-browser" data-intro="wipe" style="--i:3">
+            <div class="mock-browser__bar">
+              <span class="mock-browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="mock-browser__tabs" role="group" aria-label="Exemplos do que posso desenvolver">
+                <button class="mock-tab" type="button" data-stage-tab="site" aria-pressed="true">Site</button>
+                <button class="mock-tab" type="button" data-stage-tab="shop" aria-pressed="false">Loja</button>
+                <button class="mock-tab" type="button" data-stage-tab="landing" aria-pressed="false">Landing page</button>
+              </div>
+            </div>
+
+            <div class="ms" aria-hidden="true">
+              <!-- Exemplo 1 · site institucional -->
+              <div class="ms__view ms-site">
+                <div class="ms-nav">
+                  <span class="ms-logo">Sua Marca</span>
+                  <span class="ms-links"><span>Início</span><span>Serviços</span><span>Contato</span></span>
+                  <span class="ms-btn">Fale conosco</span>
+                </div>
+                <div class="ms-hero">
+                  <div class="ms-hero__text">
+                    <p class="ms-title">Sua empresa, apresentada com clareza.</p>
+                    <p class="ms-sub">Serviços, informações e contato em um só lugar.</p>
+                    <span class="ms-btn">Ver serviços</span>
+                  </div>
+                  <div class="ms-art"><i></i><i></i></div>
+                </div>
+                <div class="ms-features">
+                  <span><b></b>Serviços</span><span><b></b>Sobre</span><span><b></b>Contato</span>
+                </div>
+              </div>
+
+              <!-- Exemplo 2 · loja / catálogo -->
+              <div class="ms__view ms-shop">
+                <div class="ms-nav">
+                  <span class="ms-logo">Sua Loja</span>
+                  <span class="ms-search">Buscar produtos</span>
+                  <span class="ms-cart">Pedido<b></b></span>
+                </div>
+                <div class="ms-chips"><span class="is-on">Todos</span><span>Novidades</span><span>Mais pedidos</span><span>Kits</span></div>
+                <div class="ms-grid">
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                </div>
+              </div>
+
+              <!-- Exemplo 3 · landing page -->
+              <div class="ms__view ms-landing">
+                <div class="ms-nav">
+                  <span class="ms-logo">Sua Marca</span>
+                  <span class="ms-btn ms-btn--line">Contato</span>
+                </div>
+                <div class="ms-center">
+                  <p class="ms-title">Agende uma conversa sobre o seu projeto.</p>
+                  <p class="ms-sub">Preencha dois campos e o retorno chega pelo WhatsApp.</p>
+                  <span class="ms-btn ms-btn--hot">Quero conversar</span>
+                </div>
+                <div class="ms-form"><span>Nome</span><span>WhatsApp</span><b>Enviar</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__phone mock-phone" aria-hidden="true" data-intro style="--i:5">
+            <span class="mock-phone__notch"></span>
+            <div class="ps">
+              <div class="ps__view ps-site">
+                <div class="ps-bar"><span class="ps-logo">Sua Marca</span><span class="ps-burger"><i></i><i></i></span></div>
+                <p class="ps-title">Sua empresa, apresentada com clareza.</p>
+                <span class="ps-btn">Ver serviços</span>
+                <div class="ps-art"><i></i><i></i></div>
+                <div class="ps-rows"><span></span><span></span><span></span></div>
+              </div>
+              <div class="ps__view ps-shop">
+                <div class="ps-bar"><span class="ps-logo">Sua Loja</span><span class="ps-cart"></span></div>
+                <div class="ps-chips"><span class="is-on">Todos</span><span>Novidades</span><span>Kits</span></div>
+                <div class="ps-grid">
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                  <div class="ms-tile"><i></i><b></b><b></b></div>
+                </div>
+              </div>
+              <div class="ps__view ps-landing">
+                <div class="ps-bar"><span class="ps-logo">Sua Marca</span><span class="ps-burger"><i></i><i></i></span></div>
+                <p class="ps-title">Agende uma conversa sobre o seu projeto.</p>
+                <span class="ps-btn ps-btn--hot">Quero conversar</span>
+                <div class="ps-form"><span>Nome</span><span>WhatsApp</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__code mock-code" aria-hidden="true" data-intro style="--i:6"><pre><code><span class="tk-tag">&lt;section</span> <span class="tk-attr">class</span>=<span class="tk-str">"hero"</span><span class="tk-tag">&gt;</span>
+  <span class="tk-tag">&lt;h1&gt;</span>Sua marca no ar.<span class="tk-tag">&lt;/h1&gt;</span>
+  <span class="tk-tag">&lt;a</span> <span class="tk-attr">href</span>=<span class="tk-str">"#contato"</span><span class="tk-tag">&gt;</span>
+    Solicitar projeto
+  <span class="tk-tag">&lt;/a&gt;</span>
+<span class="tk-tag">&lt;/section&gt;</span></code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 02 · SERVIÇOS -->
+    <section class="section services" id="servicos" data-theme="dark" aria-labelledby="servicos-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="servicos-title">O que posso fazer pelo seu negócio</h2>
+          <p class="section-lead">Quatro frentes de trabalho. Cada uma resolve um tipo de necessidade.</p>
+        </header>
+
+        <div class="service-list">
+
+          <!-- Serviço 1 · Sites institucionais -->
+          <article class="service">
+            <div class="service__visual viz viz--anatomy" aria-hidden="true">
+              <div class="va">
+                <div class="va-row">
+                  <div class="va-block va-block--top">
+                    <div class="va-nav"><i class="va-dot"></i><span class="va-line"></span><span class="va-line"></span></div>
+                    <span class="va-h"></span><span class="va-p"></span><span class="va-p va-p--short"></span>
+                  </div>
+                  <span class="va-label">Apresentação da empresa</span>
+                </div>
+                <div class="va-row">
+                  <div class="va-block"><div class="va-cols"><i></i><i></i><i></i></div></div>
+                  <span class="va-label">Serviços e informações</span>
+                </div>
+                <div class="va-row">
+                  <div class="va-block va-block--bottom"><span class="va-p"></span><span class="va-btn"></span></div>
+                  <span class="va-label">Canais de contato</span>
+                </div>
+              </div>
+            </div>
+            <div class="service__body">
+              <h3 class="service__title">Sites institucionais</h3>
+              <p class="service__desc">Apresentação profissional de empresas, serviços, informações e canais de contato.</p>
+              <p class="service__fit"><strong>Quando faz sentido</strong> Clientes procuram sua empresa e não encontram informações claras.</p>
+            </div>
+          </article>
+
+          <!-- Serviço 2 · Lojas virtuais e catálogos -->
+          <article class="service">
+            <div class="service__visual viz viz--shop" aria-hidden="true">
+              <div class="vs">
+                <ul class="vs-cats">
+                  <li class="is-on">Todos</li><li>Mais pedidos</li><li>Novidades</li><li>Kits</li>
+                </ul>
+                <div class="vs-grid">
+                  <div class="vs-tile"><i></i><b></b><b></b></div>
+                  <div class="vs-tile"><i></i><b></b><b></b></div>
+                  <div class="vs-tile"><i></i><b></b><b></b></div>
+                  <div class="vs-tile"><i></i><b></b><b></b></div>
+                  <div class="vs-tile"><i></i><b></b><b></b></div>
+                  <div class="vs-tile"><i></i><b></b><b></b></div>
+                </div>
+                <div class="vs-order">
+                  <span class="vs-order__title">Seu pedido</span>
+                  <div class="vs-item"><i></i><b></b></div>
+                  <div class="vs-item"><i></i><b></b></div>
+                  <div class="vs-item"><i></i><b></b></div>
+                  <span class="vs-order__btn">Enviar pedido</span>
+                </div>
+              </div>
+            </div>
+            <div class="service__body">
+              <h3 class="service__title">Lojas virtuais e catálogos digitais</h3>
+              <p class="service__desc">Estruturas digitais para apresentar produtos, organizar categorias e facilitar pedidos.</p>
+              <p class="service__fit"><strong>Quando faz sentido</strong> Os produtos estão espalhados em fotos e mensagens, e cada pedido exige a mesma explicação.</p>
+            </div>
+          </article>
+
+          <!-- Serviço 3 · Landing pages -->
+          <article class="service">
+            <div class="service__visual viz viz--landing" aria-hidden="true">
+              <div class="vl">
+                <span class="vl-tag vl-tag--from">Visitante</span>
+                <span class="vl-path"></span>
+                <div class="vl-page">
+                  <span class="vl-title">Agende uma conversa.</span>
+                  <span class="vl-p"></span><span class="vl-p vl-p--short"></span>
+                  <div class="vl-points"><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
+                  <div class="vl-form"><span>Nome</span><span>WhatsApp</span><b>Quero conversar</b></div>
+                </div>
+                <span class="vl-note">Uma única ação</span>
+                <span class="vl-tag vl-tag--to">Contato</span>
+              </div>
+            </div>
+            <div class="service__body">
+              <h3 class="service__title">Landing pages</h3>
+              <p class="service__desc">Páginas desenvolvidas para campanhas, divulgação de serviços e captação de interessados.</p>
+              <p class="service__fit"><strong>Quando faz sentido</strong> A campanha precisa levar o visitante a um único passo: entrar em contato.</p>
+            </div>
+          </article>
+
+          <!-- Serviço 4 · Personalização (interativo) -->
+          <article class="service">
+            <div class="service__visual viz viz--custom" data-custom>
+              <div class="vc-screen" aria-hidden="true">
+                <div class="vc-nav"><span class="vc-logo"><i></i>Sua marca</span><span class="vc-btn vc-btn--line">Contato</span></div>
+                <p class="vc-title">Do jeito do seu negócio.</p>
+                <p class="vc-sub">Cores, formas e tipografia ajustadas à identidade de quem contrata.</p>
+                <div class="vc-actions"><span class="vc-btn">Solicitar orçamento</span><span class="vc-btn vc-btn--line">Saiba mais</span></div>
+                <div class="vc-cards"><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="vc-controls" role="group" aria-label="Personalize o exemplo">
+                <fieldset class="vc-group">
+                  <legend class="vc-legend">Cor</legend>
+                  <div class="vc-options">
+                    <label class="vc-swatch" style="--sw:#c92b45"><input type="radio" name="vc-color" value="red" checked><span class="visually-hidden">Vermelho</span></label>
+                    <label class="vc-swatch" style="--sw:#2a8c82"><input type="radio" name="vc-color" value="teal"><span class="visually-hidden">Verde-água</span></label>
+                    <label class="vc-swatch" style="--sw:#e0a526"><input type="radio" name="vc-color" value="amber"><span class="visually-hidden">Âmbar</span></label>
+                    <label class="vc-swatch" style="--sw:#4f6df5"><input type="radio" name="vc-color" value="blue"><span class="visually-hidden">Azul</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="vc-group">
+                  <legend class="vc-legend">Formas</legend>
+                  <div class="vc-options">
+                    <label class="vc-opt"><input type="radio" name="vc-shape" value="round" checked><span>Arredondadas</span></label>
+                    <label class="vc-opt"><input type="radio" name="vc-shape" value="square"><span>Retas</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="vc-group">
+                  <legend class="vc-legend">Letra</legend>
+                  <div class="vc-options">
+                    <label class="vc-opt"><input type="radio" name="vc-font" value="sans" checked><span>Moderna</span></label>
+                    <label class="vc-opt"><input type="radio" name="vc-font" value="serif"><span>Clássica</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="service__body">
+              <h3 class="service__title">Personalização e implantação</h3>
+              <p class="service__desc">Adaptação de estruturas digitais conforme a identidade, necessidades e objetivos do cliente.</p>
+              <p class="service__fit"><strong>Quando faz sentido</strong> Você já tem uma estrutura, mas ela não parece com a sua marca nem atende ao que você precisa. Experimente os controles ao lado.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 03 · SOLUÇÕES PRONTAS -->
+    <section class="section solutions" id="solucoes" data-theme="light" aria-labelledby="solucoes-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="solucoes-title">Soluções prontas</h2>
+          <p class="section-lead">Pontos de partida com escopo claro. Os valores são iniciais e só se tornam definitivos depois da confirmação do escopo do seu projeto.</p>
+        </header>
+
+        <div class="catalog">
+
+          <article class="ficha ficha--lead" aria-labelledby="prod-site">
+            <img class="ficha__img" src="assets/images/produto-site-comercial.svg" width="800" height="640" loading="lazy" decoding="async" alt="Ilustração demonstrativa de um site comercial com várias seções e uma versão para celular">
+            <div class="ficha__body">
+              <h3 class="ficha__name" id="prod-site">Site comercial</h3>
+              <p class="ficha__price"><span class="ficha__from">a partir de</span><span class="ficha__value">R$&nbsp;597</span></p>
+              <p class="ficha__desc">Um site para apresentar sua empresa, seus serviços e seus canais de contato com clareza e identidade própria.</p>
+              <h4 class="ficha__label">Inclui</h4>
+              <ul class="ficha__list" role="list">
+                <li>Estrutura de apresentação da empresa, dos serviços e do contato</li>
+                <li>Layout adaptado a celular, tablet e computador</li>
+                <li>Identidade visual aplicada ao seu negócio</li>
+                <li>Botão de contato direto com o WhatsApp</li>
+                <li>Publicação e orientações de utilização</li>
+              </ul>
+              <p class="ficha__for"><strong>Indicado para</strong> empresas e profissionais que precisam de um endereço próprio na internet.</p>
+              <a class="btn btn--primary" href="#contato" data-wa data-interest="Site comercial" data-message="Gostaria de informações sobre o Site comercial.">Solicitar informações</a>
+            </div>
+          </article>
+
+          <article class="ficha" aria-labelledby="prod-landing">
+            <img class="ficha__img" src="assets/images/produto-landing-page.svg" width="800" height="560" loading="lazy" decoding="async" alt="Ilustração demonstrativa de uma landing page com uma chamada principal e um formulário">
+            <div class="ficha__body">
+              <h3 class="ficha__name" id="prod-landing">Landing page</h3>
+              <p class="ficha__price"><span class="ficha__from">a partir de</span><span class="ficha__value">R$&nbsp;397</span></p>
+              <p class="ficha__desc">Uma página focada em uma única ação: divulgar um serviço, uma campanha ou captar contatos de interessados.</p>
+              <h4 class="ficha__label">Inclui</h4>
+              <ul class="ficha__list" role="list">
+                <li>Página única com mensagem e chamada para ação</li>
+                <li>Layout adaptado a celular, tablet e computador</li>
+                <li>Contato direto pelo WhatsApp</li>
+                <li>Publicação e orientações de utilização</li>
+              </ul>
+              <p class="ficha__for"><strong>Indicado para</strong> campanhas, lançamentos e serviços que precisam de uma página direta.</p>
+              <a class="btn btn--primary" href="#contato" data-wa data-interest="Landing page" data-message="Gostaria de informações sobre a Landing page.">Solicitar informações</a>
+            </div>
+          </article>
+
+          <article class="ficha" aria-labelledby="prod-kit">
+            <img class="ficha__img" src="assets/images/produto-kit-digital.svg" width="800" height="560" loading="lazy" decoding="async" alt="Ilustração demonstrativa de arquivos digitais organizados em um kit">
+            <div class="ficha__body">
+              <h3 class="ficha__name" id="prod-kit">Kit digital</h3>
+              <p class="ficha__price"><span class="ficha__from">a partir de</span><span class="ficha__value">R$&nbsp;39</span></p>
+              <p class="ficha__desc">Um ponto de partida acessível para organizar a sua presença digital.</p>
+              <h4 class="ficha__label">Inclui</h4>
+              <ul class="ficha__list" role="list">
+                <li>Material digital pronto para usar</li>
+                <li>Orientações de utilização</li>
+              </ul>
+              <p class="ficha__for"><strong>Indicado para</strong> quem está começando e quer dar o primeiro passo.</p>
+              <a class="btn btn--primary" href="#contato" data-wa data-interest="Kit digital" data-message="Gostaria de informações sobre o Kit digital.">Solicitar informações</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 04 · DEMONSTRAÇÕES -->
+    <section class="section demos" id="demonstracoes" data-theme="dark" aria-labelledby="demos-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="demos-title">Demonstrações</h2>
+          <p class="section-lead">Projetos desenvolvidos para mostrar, na prática, como cada solução funciona.</p>
+        </header>
+
+        <div class="demo-grid">
+
+          <article class="demo demo--wine" data-demo="colher-de-prosa" aria-labelledby="demo-colher">
+            <p class="demo__type">Landing page de receitas</p>
+            <h3 class="demo__name" id="demo-colher">Colher de Prosa</h3>
+            <p class="demo__desc">Landing page responsiva de receitas de sobremesas e guloseimas, com uma página de detalhe para cada receita.</p>
+            <div class="demo__foot">
+              <span class="demo__status" data-demo-status>Projeto demonstrativo</span>
+              <div class="demo__actions">
+                <a class="demo__link" data-demo-link href="#" target="_blank" rel="noopener" hidden>Ver projeto publicado <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a class="demo__link" href="#contato" data-wa data-message="Gostei do projeto Colher de Prosa e quero algo parecido.">Quero algo parecido</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo demo--surface" data-demo="bm-eletronicos" aria-labelledby="demo-bm">
+            <p class="demo__type">Eletrônicos</p>
+            <h3 class="demo__name" id="demo-bm">BM Eletrônicos</h3>
+            <p class="demo__desc">Projeto desenvolvido para o segmento de eletrônicos.</p>
+            <div class="demo__foot">
+              <span class="demo__status" data-demo-status>Projeto demonstrativo</span>
+              <div class="demo__actions">
+                <a class="demo__link" data-demo-link href="#" target="_blank" rel="noopener" hidden>Ver projeto publicado <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a class="demo__link" href="#contato" data-wa data-message="Gostei do projeto BM Eletrônicos e quero algo parecido.">Quero algo parecido</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo demo--ink" data-demo="jm-acai" aria-labelledby="demo-jm">
+            <p class="demo__type">Açaí</p>
+            <h3 class="demo__name" id="demo-jm">JM Açaí</h3>
+            <p class="demo__desc">Projeto desenvolvido para o segmento de açaí.</p>
+            <div class="demo__foot">
+              <span class="demo__status" data-demo-status>Projeto demonstrativo</span>
+              <div class="demo__actions">
+                <a class="demo__link" data-demo-link href="#" target="_blank" rel="noopener" hidden>Ver projeto publicado <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a class="demo__link" href="#contato" data-wa data-message="Gostei do projeto JM Açaí e quero algo parecido.">Quero algo parecido</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo demo--surface" data-demo="barbearia" aria-labelledby="demo-barbearia">
+            <p class="demo__type">Site para barbearia</p>
+            <h3 class="demo__name" id="demo-barbearia">Projeto de barbearia</h3>
+            <p class="demo__desc">Site com galeria de trabalhos e agendamento de horário pelo WhatsApp.</p>
+            <div class="demo__foot">
+              <span class="demo__status" data-demo-status>Projeto demonstrativo</span>
+              <div class="demo__actions">
+                <a class="demo__link" data-demo-link href="#" target="_blank" rel="noopener" hidden>Ver projeto publicado <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a class="demo__link" href="#contato" data-wa data-message="Gostei do projeto de barbearia e quero algo parecido.">Quero algo parecido</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 05 · COMO FUNCIONA -->
+    <section class="section process" id="como-funciona" data-theme="wine" aria-labelledby="processo-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="processo-title">Como funciona</h2>
+          <p class="section-lead">Da primeira conversa à publicação, em quatro etapas.</p>
+        </header>
+
+        <ol class="steps" data-draw>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3 class="step__title">Conversamos<span class="step__dot">.</span></h3>
+            <p class="step__text">Você apresenta sua ideia, seu negócio ou sua necessidade.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3 class="step__title">Planejamos<span class="step__dot">.</span></h3>
+            <p class="step__text">Definimos a estrutura, os recursos e o escopo do projeto.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3 class="step__title">Desenvolvemos<span class="step__dot">.</span></h3>
+            <p class="step__text">A solução é construída e apresentada para a sua avaliação.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <h3 class="step__title">Entregamos<span class="step__dot">.</span></h3>
+            <p class="step__text">Você recebe a solução digital publicada e orientações de utilização.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================== 06 · MANUTENÇÃO -->
+    <section class="section maint" id="manutencao" data-theme="surface" aria-labelledby="manutencao-title">
+      <div class="container maint__grid">
+        <div class="maint__intro">
+          <h2 class="section-title" id="manutencao-title">Continuidade e manutenção</h2>
+          <p class="section-lead">Depois da entrega, o site continua precisando de cuidado. É possível contratar manutenção e atualizações para mantê-lo funcionando e atual.</p>
+          <p class="maint__note">Planos e valores de manutenção ainda não estão fechados. Eles são definidos com você, de acordo com o projeto, e confirmados antes de qualquer contratação.</p>
+          <a class="btn btn--ghost" href="#contato" data-wa data-interest="Manutenção e atualizações" data-message="Gostaria de saber como funciona a manutenção e as atualizações depois da entrega.">Perguntar sobre manutenção</a>
+        </div>
+
+        <ul class="maint__list" role="list">
+          <li class="maint__item">
+            <h3 class="maint__name">Atualizações de conteúdo</h3>
+            <p class="maint__text">Textos, imagens, produtos e informações do seu negócio sempre em dia.</p>
+          </li>
+          <li class="maint__item">
+            <h3 class="maint__name">Correções técnicas</h3>
+            <p class="maint__text">Ajustes quando algo deixa de funcionar como deveria.</p>
+          </li>
+          <li class="maint__item">
+            <h3 class="maint__name">Verificações de funcionamento</h3>
+            <p class="maint__text">Revisão de links, formulários e exibição nas diferentes telas.</p>
+          </li>
+          <li class="maint__item">
+            <h3 class="maint__name">Melhorias pontuais</h3>
+            <p class="maint__text">Pequenas evoluções conforme o seu projeto cresce.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================== 07 · SOBRE -->
+    <section class="section about" id="sobre" data-theme="light" aria-labelledby="sobre-title">
+      <div class="container about__grid">
+        <figure class="about__mark" aria-hidden="true">
+          <span class="about__mark-text">sm<i class="about__mark-dot"></i></span>
+        </figure>
+
+        <div class="about__text">
+          <h2 class="section-title section-title--long" id="sobre-title">Por trás de cada solução existe uma ideia que merece ser bem construída.</h2>
+          <p class="about__bio">Sou Samuel Moreira, desenvolvedor independente interessado em transformar ideias e necessidades comerciais em experiências digitais. Meu trabalho envolve planejamento, estruturação e desenvolvimento de soluções web, buscando unir apresentação visual, funcionalidade e organização técnica.</p>
+          <p class="about__direct">Atendimento direto: quem conversa com você é quem desenvolve o seu projeto, do primeiro contato à entrega.</p>
+
+          <dl class="pillars">
+            <div class="pillar">
+              <dt>Apresentação visual</dt>
+              <dd>Layout, tipografia e composição pensados para a identidade de cada negócio.</dd>
+            </div>
+            <div class="pillar">
+              <dt>Funcionalidade</dt>
+              <dd>Cada botão, link e formulário existe para executar uma ação real.</dd>
+            </div>
+            <div class="pillar">
+              <dt>Organização técnica</dt>
+              <dd>Código estruturado, fácil de manter e de evoluir.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== 08 · CHAMADA FINAL -->
+    <section class="section cta" id="contato" data-theme="dark" aria-labelledby="contato-title">
+      <div class="container cta__grid">
+        <div class="cta__copy">
+          <h2 class="section-title" id="contato-title">Vamos construir sua próxima presença digital?</h2>
+          <p class="section-lead">Conte um pouco sobre seu negócio e o que você gostaria de desenvolver. Vamos conversar sobre a melhor solução para sua necessidade.</p>
+        </div>
+
+        <form class="contact-form" data-contact-form novalidate>
+          <div class="field">
+            <label class="field__label" for="f-nome">Seu nome</label>
+            <input class="field__control" id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-erro">
+            <p class="field__error" id="f-nome-erro" data-error-for="nome" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-tipo">O que você quer desenvolver</label>
+            <select class="field__control" id="f-tipo" name="tipo">
+              <option>Ainda não sei</option>
+              <option>Site comercial</option>
+              <option>Landing page</option>
+              <option>Kit digital</option>
+              <option>Loja virtual ou catálogo digital</option>
+              <option>Personalização e implantação</option>
+              <option>Manutenção e atualizações</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-msg">Sobre o seu negócio</label>
+            <textarea class="field__control" id="f-msg" name="mensagem" rows="4" required minlength="10" aria-describedby="f-msg-erro"></textarea>
+            <p class="field__error" id="f-msg-erro" data-error-for="mensagem" hidden></p>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Solicitar um orçamento</button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          <a class="contact-form__direct" data-wa-direct href="#contato" target="_blank" rel="noopener" hidden>Prefiro chamar direto no WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================== 09 · RODAPÉ -->
+  <footer class="site-footer" data-theme="dark">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Samuel Moreira — Soluções Digitais</p>
+        <p class="site-footer__tag">Desenvolvimento web independente.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Rodapé">
+        <h2 class="site-footer__title">Navegação</h2>
+        <ul role="list">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#solucoes">Soluções prontas</a></li>
+          <li><a href="#demonstracoes">Demonstrações</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#manutencao">Manutenção</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__contact" data-footer-contact hidden>
+        <h2 class="site-footer__title">Contato</h2>
+        <ul role="list" data-contact-list></ul>
+      </div>
+
+      <div class="site-footer__social" data-footer-social hidden>
+        <h2 class="site-footer__title">Redes</h2>
+        <ul role="list" data-social-list></ul>
+      </div>
+    </div>
+
+    <div class="container site-footer__legal">
+      <p>© <span data-year>2026</span> Samuel Moreira — Soluções Digitais. Todos os direitos reservados.</p>
+      <a class="site-footer__top" href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- Scripts clássicos (sem ES modules) para funcionar também ao abrir o arquivo direto. A ordem importa. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
