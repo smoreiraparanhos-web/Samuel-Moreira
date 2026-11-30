@@ -2,43 +2,51 @@
    config.js — Dados que mudam sem tocar no design ou na lógica.
 
    ESTE É O ÚNICO ARQUIVO QUE VOCÊ PRECISA EDITAR ANTES DE PUBLICAR.
-   Campos vazios ('') fazem o item correspondente simplesmente não aparecer
-   no site: nada é inventado e nenhum botão fica sem ação.
+   Campos vazios ('') fazem o item correspondente simplesmente não aparecer:
+   nada é inventado e nenhum botão fica sem ação.
    ========================================================================== */
 
 window.SM = window.SM || {};
 
 window.SM.config = {
-  /* WhatsApp que recebe os pedidos de orçamento.
-     Formato: código do país + DDD + número, só dígitos (55 + DDD + número).
-     Enquanto estiver vazio, os botões levam ao formulário de contato. */
-  whatsappNumber: '',
+  /* WhatsApp que recebe as mensagens do site.
+     Formato: só dígitos, com DDD (ex.: '51999999999') ou com 55 na frente.
+     Enquanto estiver vazio:
+     • os botões "Solicitar…" e "Quero algo parecido" levam ao formulário;
+     • o formulário valida e monta a mensagem, mas oferece copiá-la em vez
+       de abrir o WhatsApp (não existe envio simulado). */
+  whatsappNumber: '51996263127',
 
   /* Abertura de toda mensagem enviada ao WhatsApp. */
   greeting: 'Olá, Samuel!',
 
-  /* Texto usado quando o visitante clica no botão de WhatsApp sem preencher nada. */
+  /* Texto usado quando o visitante chama no WhatsApp sem preencher nada. */
   defaultMessage: 'Vim pelo seu site e gostaria de falar sobre um projeto.',
 
   /* E-mail público (opcional). Aparece no rodapé quando preenchido. */
   email: '',
 
-  /* Redes sociais (opcional). Use o endereço completo, começando por https://
+  /* Redes sociais (opcional). Endereço completo, começando por https://
      Só aparecem no rodapé as redes preenchidas. */
   social: {
     instagram: '',
     linkedin: '',
-    github: '',
+    github: 'https://github.com/smoreiraparanhos-web',
   },
 
-  /* Demonstrações. A chave é o valor de data-demo no index.html.
-     url    → endereço publicado do projeto; preenchido, aparece "Ver projeto publicado".
-     status → 'demo' (projeto demonstrativo) ou 'delivered' (trabalho realizado).
-              Só use 'delivered' para projetos que de fato foram entregues a um cliente. */
+  /* Status de cada projeto do portfólio. A chave é o data-demo no index.html.
+     'demo'      → "Projeto de portfólio"
+     'delivered' → "Trabalho realizado" — use só para projetos de fato
+                   entregues a um cliente.
+     Os endereços publicados ficam no próprio HTML (visíveis sem JavaScript
+     e para buscadores). */
   demos: {
-    'colher-de-prosa': { url: '', status: 'demo' },
-    'bm-eletronicos': { url: '', status: 'demo' },
-    'jm-acai': { url: '', status: 'demo' },
-    'barbearia': { url: '', status: 'demo' },
+    'locomotiva': { status: 'demo' },
+    'mare-de-essencias': { status: 'demo' },
+    'acsa': { status: 'demo' },
+    'barbearia': { status: 'demo' },
+    'colher-de-prosa': { status: 'demo' },
+    'bm-eletronicos': { status: 'demo' },
+    'jm-acai': { status: 'demo' },
   },
 };

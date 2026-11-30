@@ -1,0 +1,157 @@
+/* ==========================================================================
+   motion.css — Linguagem de movimento
+
+   Cinco comportamentos, cada um com uma função:
+   1. Entrada      [data-intro]   abertura do hero, uma vez, ao carregar
+   2. Escrita      [data-split]   títulos surgem palavra a palavra, de baixo
+                                  de uma máscara, como tipos sendo assentados
+   3. Revelação    [data-reveal]  conteúdo chega com profundidade
+                                  (rise | mask | depth)
+   4. Deriva       .drift         elementos com movimento próprio e contínuo,
+                                  cada um com período, amplitude e atraso
+   5. Linha        .section       a linha fina que abre cada seção se desenha
+
+   Regras do sistema:
+   • Só transform e opacity (e clip-path em imagens): nada provoca reflow.
+   • Estados iniciais existem apenas sob .js e sem prefers-reduced-motion:
+     sem JavaScript ou com movimento reduzido, tudo aparece de imediato.
+   • O JS só adiciona classes (.is-visible / .is-inview); o CSS anima.
+   ========================================================================== */
+
+@keyframes intro-rise {
+  from { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes intro-line {
+  from { transform: translate3d(0, 108%, 0) rotate(2deg); }
+  to   { transform: none; }
+}
+
+/* Deriva: o caminho é sempre o mesmo, mas período (--fd), amplitude (--fa)
+   e atraso (--fdl) variam por elemento — por isso nada se move em sincronia. */
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%  { transform: translate3d(calc(var(--fa) * 0.6), calc(var(--fa) * -1), 0) rotate(0.6deg); }
+  50%  { transform: translate3d(calc(var(--fa) * -0.3), calc(var(--fa) * -0.4), 0) rotate(-0.4deg); }
+  75%  { transform: translate3d(calc(var(--fa) * -0.7), calc(var(--fa) * 0.5), 0) rotate(0.3deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. Entrada ------------------------------------------------------------- */
+  .js [data-intro] {
+    animation: intro-rise var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+  }
+
+  .js [data-intro="line"] {
+    animation: none;
+  }
+
+  .js [data-intro="line"] > span {
+    display: inline-block;
+    animation: intro-line var(--dur-reveal) var(--ease-expo) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 150ms);
+  }
+
+  /* 2. Escrita ------------------------------------------------------------- */
+  .js [data-split] .w__i {
+    display: inline-block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform var(--dur-reveal) var(--ease-expo);
+    transition-delay: calc(var(--wi, 0) * 55ms);
+  }
+
+  .js [data-split].is-visible .w__i {
+    transform: none;
+  }
+
+  /* 3. Revelação ----------------------------------------------------------- */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-reveal) var(--ease-expo);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .js [data-reveal="mask"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(100% 0 0 0 round var(--radius-m));
+    transition: clip-path 1.3s var(--ease-expo);
+  }
+
+  .js [data-reveal="mask"] img {
+    transform: scale(1.12);
+    transition: transform 1.6s var(--ease-expo);
+  }
+
+  .js [data-reveal="depth"] {
+    transform: translate3d(0, 3rem, 0) scale(0.94);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="mask"].is-visible {
+    clip-path: inset(0 0 0 0 round var(--radius-m));
+  }
+
+  .js [data-reveal="mask"].is-visible img {
+    transform: none;
+  }
+
+  /* 4. Deriva -------------------------------------------------------------- */
+  .drift {
+    animation: drift var(--fd, 12s) var(--ease-in-out) var(--fdl, 0s) infinite;
+  }
+
+  /* 5. Linha de seção ------------------------------------------------------ */
+  .js .section::before {
+    transform: scaleX(0);
+    transition: transform 1.6s var(--ease-expo);
+  }
+
+  .js .section.is-inview::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Fora da tela, toda animação contínua de um [data-loop] congela (loops.js) */
+[data-loop].is-paused,
+[data-loop].is-paused *,
+[data-loop].is-paused *::before {
+  animation-play-state: paused !important;
+}
+
+/* Aparelhos com pouca memória/CPU ou com economia de dados (classe vinda do JS):
+   mantém a composição, remove o movimento contínuo. */
+.is-lowpower .drift {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

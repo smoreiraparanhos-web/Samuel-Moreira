@@ -1,0 +1,247 @@
+/* ==========================================================================
+   base.css — Fontes, tipografia base, layout e utilitários
+   ========================================================================== */
+
+/* ---- Fontes locais ----------------------------------------------------------
+   Variáveis (um arquivo cobre vários pesos), apenas subconjunto latino, que
+   inclui todos os acentos do português. Sem requisição a terceiros: mais
+   rápido e sem envio de dados do visitante ao Google (LGPD).                */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/bricolage-grotesque-opsz.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/geist.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/geist-mono.woff2") format("woff2");
+}
+
+/* Itálico de destaque: tamanho óptico fixado em "display" e subconjunto
+   reduzido, porque só aparece em palavras de ênfase (147 KB → 47 KB). */
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("../assets/fonts/newsreader-italic-display.woff2") format("woff2");
+}
+
+/* ---- Base ------------------------------------------------------------------ */
+
+html {
+  scroll-padding-top: calc(var(--header-h) + var(--s-4));
+  background: var(--c-ink);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--c-wine-2);
+  color: var(--c-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* ---- Destaque editorial --------------------------------------------------
+   A única palavra em vinho de cada título. Serifada itálica: contraste de
+   textura com a grotesca, sem precisar de peso ou tamanho extras.          */
+
+.accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+/* ---- Layout ---------------------------------------------------------------- */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Linha fina que abre cada seção e se desenha ao entrar na tela (motion.css) */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  height: var(--hairline);
+  background: var(--line);
+  transform-origin: left;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--s-5);
+  margin-bottom: clamp(3rem, 1.5rem + 6vw, 7rem);
+}
+
+@media (min-width: 64rem) {
+  /* Cabeçalho editorial: rótulo numa coluna estreita, título em escala grande,
+     texto de apoio deslocado para a direita, abaixo do título. */
+  .section-head--split {
+    grid-template-columns: minmax(11rem, 1fr) 4fr;
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+
+  .section-head--split > .eyebrow {
+    padding-top: 1.1em;
+  }
+
+  .section-head--split > .section-title {
+    grid-column: 2;
+  }
+
+  .section-head--split > .section-lead {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  color: var(--accent);
+}
+
+.section-title {
+  max-width: 16ch;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.045em;
+}
+
+.section-lead {
+  display: grid;
+  gap: var(--s-4);
+  max-width: var(--measure);
+  color: var(--fg-muted);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+/* ---- Utilitários ----------------------------------------------------------- */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: calc(var(--z-menu) + 10);
+  top: var(--s-3);
+  left: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--radius-pill);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}

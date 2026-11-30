@@ -1,0 +1,106 @@
+/* ==========================================================================
+   footer.css — Rodapé
+   A assinatura em escala máxima fecha a página como a última linha de uma
+   revista: identidade, não informação (por isso aria-hidden).
+   ========================================================================== */
+
+.site-footer {
+  padding-block: var(--s-8) calc(var(--s-6) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.site-footer__wordmark {
+  margin-bottom: var(--s-8);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 11vw, 13rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.site-footer__wordmark span {
+  color: var(--c-glow);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--s-6);
+  padding-bottom: var(--s-7);
+}
+
+.site-footer__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.site-footer__tag {
+  color: var(--c-ash);
+  font-size: var(--fs-sm);
+}
+
+.site-footer__title {
+  margin-bottom: var(--s-3);
+  color: var(--c-ash);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-footer ul {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.site-footer ul a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: 0.3rem;
+  font-size: var(--fs-sm);
+  transition: color var(--dur-base);
+}
+
+@media (hover: hover) {
+  .site-footer ul a:hover { color: var(--c-glow); }
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+  color: var(--c-ash);
+  font-size: var(--fs-xs);
+}
+
+.site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  color: var(--c-paper);
+}
+
+.site-footer__top .icon {
+  transform: rotate(-90deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .site-footer__top:hover .icon { transform: rotate(-90deg) translateX(3px); }
+}
+
+@media (min-width: 48rem) {
+  .site-footer__grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
