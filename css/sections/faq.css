@@ -4,6 +4,10 @@
    faq.js só acrescenta a animação de altura ao abrir e fechar.
    ========================================================================== */
 
+.faq {
+  background: var(--c-graphite);
+}
+
 .faq__grid {
   display: grid;
   gap: var(--s-7);

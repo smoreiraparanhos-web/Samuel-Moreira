@@ -94,7 +94,7 @@ pre {
 }
 
 ::selection {
-  background: var(--c-wine-2);
+  background: var(--c-wine);
   color: var(--c-paper);
 }
 

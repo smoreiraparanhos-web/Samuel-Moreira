@@ -30,7 +30,15 @@ Conferir no conteúdo (`index.html`):
 
 ## Conceito de texto
 
-O fio condutor é **"Você sonha. Eu realizo."**, usado de propósito em só três pontos para não desgastar: o hero (promessa), o manifesto logo abaixo (a frase longa que acende palavra por palavra na rolagem) e o contato ("Seu sonho de ter um site começa com uma boa conversa"). As demais seções falam de forma objetiva sobre serviço, processo e preço.
+**"Você sonha. Eu realizo."** é a frase do hero e assina o rodapé. O manifesto ("Não basta estar na internet. Sua marca precisa ter presença…") acende palavra por palavra na rolagem; Sobre e Contato usam os textos do briefing de reformulação. As demais seções falam de forma objetiva sobre serviço, processo e preço.
+
+## Ordem da página
+
+Hero → faixa de segmentos → Manifesto → 01 Projetos → 02 Soluções digitais (5, cada uma com benefício prático e característica técnica) → 03 Como funciona → 04 Investimento → 05 Diferenciais → 06 Sobre → 07 Dúvidas frequentes → 08 Contato.
+
+## Paleta
+
+Os seis valores do briefing (`#0B0B0D`, `#17171B`, `#777780`, `#F5F4F1`, `#8E2438`, `#B52E45`) são usados exatamente em fundos, superfícies, botões e destaques. O cinza e o vinho originais não alcançam o contraste mínimo de 4.5:1 em texto pequeno (4.0–4.4:1 e 3.2:1), então existem três tons de leitura derivados em `tokens.css`: `#8E8E97` (cinza sobre escuro), `#5E5E66` (cinza sobre claro) e `#E35A71` (vinho sobre escuro).
 
 ## Código aberto
 
@@ -39,7 +47,7 @@ Cada um dos 7 projetos tem o link "Ver código" para o repositório público no 
 ## Estrutura
 
 ```
-index.html              conteúdo e semântica (uma página, 12 seções)
+index.html              conteúdo e semântica (uma página, 11 seções)
 css/
   reset.css             normalização e regras de toque
   tokens.css            decisões de design: paleta, tipografia, espaço, movimento, temas
@@ -58,7 +66,7 @@ js/
   motion/hero-field.js  campo de pontos em canvas (movimento independente)
   motion/loops.js       pausa animações contínuas fora da tela; faixa de segmentos
   ui/navigation.js      cabeçalho, menu mobile, seção atual
-  ui/tabs.js            abas WAI-ARIA (soluções e camadas)
+  ui/tabs.js            abas WAI-ARIA (escala de investimento)
   ui/faq.js             animação de abrir/fechar sobre <details>
   ui/demos.js           anatomia, catálogo interativo, personalização, status dos projetos
   ui/contact.js         formulário → WhatsApp, botões de contato, rodapé

@@ -95,7 +95,7 @@
           const dist = dx * dx + dy * dy;
           if (dist < LINK_DISTANCE * LINK_DISTANCE) {
             const alpha = (1 - Math.sqrt(dist) / LINK_DISTANCE) * 0.16;
-            ctx.strokeStyle = a.glow || b.glow ? `rgba(226,84,108,${alpha * 1.6})` : `rgba(241,235,227,${alpha})`;
+            ctx.strokeStyle = a.glow || b.glow ? `rgba(227,90,113,${alpha * 1.6})` : `rgba(245,244,241,${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(ax, ay);
@@ -106,7 +106,7 @@
       }
 
       nodes.forEach((n) => {
-        ctx.fillStyle = n.glow ? 'rgba(255,138,156,0.9)' : 'rgba(241,235,227,0.45)';
+        ctx.fillStyle = n.glow ? 'rgba(255,138,156,0.9)' : 'rgba(245,244,241,0.45)';
         ctx.beginPath();
         ctx.arc(n.x + n.ox, n.y + n.oy, n.glow ? n.r + 0.6 : n.r, 0, Math.PI * 2);
         ctx.fill();

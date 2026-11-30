@@ -7,19 +7,25 @@
    ========================================================================== */
 
 :root {
-  /* ---- Paleta da identidade -------------------------------------------- */
-  --c-ink: #0a0909;          /* preto profundo, levemente quente */
-  --c-graphite: #141213;     /* superfície */
-  --c-graphite-2: #1d1a1b;   /* superfície elevada */
-  --c-graphite-3: #2a2627;   /* linhas fortes, controles */
-  --c-paper: #f1ebe3;        /* branco quente */
-  --c-paper-2: #e6ded3;      /* superfície sobre papel */
-  --c-ash: #8d939b;          /* cinza frio — 6:1 sobre o preto */
-  --c-ash-deep: #5b6067;     /* cinza frio legível sobre papel — 5.6:1 */
-  --c-wine: #6e0f24;         /* vinho: a assinatura */
-  --c-wine-2: #8f1733;       /* vinho de preenchimento (botões) */
-  --c-glow: #e2546c;         /* vinho luminoso: texto e interação sobre escuro — 5.4:1 */
-  --c-ember: #ff8a9c;        /* brilho pontual (pontos, partículas) */
+  /* ---- Paleta da identidade ----------------------------------------------
+     Os seis valores do briefing ficam exatos em fundos, superfícies, botões e
+     destaques. Três tons de leitura derivados (marcados abaixo) existem só
+     porque o cinza e o vinho originais não alcançam 4.5:1 em texto pequeno. */
+  --c-ink: #0b0b0d;          /* preto profundo */
+  --c-graphite: #17171b;     /* grafite: superfícies */
+  --c-graphite-2: #1f1f24;   /* superfície elevada (derivado) */
+  --c-graphite-3: #2b2b31;   /* linhas fortes, controles (derivado) */
+  --c-gray: #777780;         /* cinza intermediário: linhas, ícones, detalhes */
+  --c-paper: #f5f4f1;        /* branco suave */
+  --c-paper-2: #e9e7e2;      /* superfície sobre o branco (derivado) */
+  --c-wine: #8e2438;         /* vinho: a assinatura (botões, preenchimentos) */
+  --c-red: #b52e45;          /* vermelho de destaque (hover, pontos, linhas) */
+
+  /* Tons de leitura */
+  --c-ash: #8e8e97;          /* cinza para texto sobre escuro — 5.5:1 no grafite */
+  --c-ash-deep: #5e5e66;     /* cinza para texto sobre claro — 5.8:1 */
+  --c-glow: #e35a71;         /* vinho para texto e brilho sobre escuro — 5.1:1 */
+  --c-ember: #ff8a9c;        /* brilho pontual (partículas, órbita) */
 
   /* ---- Tipografia -------------------------------------------------------- */
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -95,17 +101,17 @@
   --bg-raised-2: var(--c-graphite-2);
   --fg: var(--c-paper);
   --fg-muted: var(--c-ash);
-  --line: rgb(241 235 227 / 0.12);
-  --line-strong: rgb(241 235 227 / 0.28);
+  --line: rgb(245 244 241 / 0.12);
+  --line-strong: rgb(245 244 241 / 0.28);
   --accent: var(--c-glow);
-  --accent-fill: var(--c-wine-2);
+  --accent-fill: var(--c-wine);
   --accent-deep: var(--c-wine);
 
-  --btn-bg: var(--c-wine-2);
+  --btn-bg: var(--c-wine);
   --btn-fg: var(--c-paper);
-  --btn-hover-bg: var(--c-glow);
-  --btn-hover-fg: var(--c-ink);
-  --ghost-border: rgb(241 235 227 / 0.32);
+  --btn-hover-bg: var(--c-red);
+  --btn-hover-fg: var(--c-paper);
+  --ghost-border: rgb(245 244 241 / 0.32);
   --ghost-hover-bg: var(--c-paper);
   --ghost-hover-fg: var(--c-ink);
 }
@@ -113,20 +119,20 @@
 [data-theme="light"] {
   --bg: var(--c-paper);
   --bg-raised: var(--c-paper-2);
-  --bg-raised-2: #dcd3c6;
+  --bg-raised-2: #dedbd4;
   --fg: var(--c-ink);
   --fg-muted: var(--c-ash-deep);
-  --line: rgb(10 9 9 / 0.12);
-  --line-strong: rgb(10 9 9 / 0.32);
-  --accent: var(--c-wine-2);
-  --accent-fill: var(--c-wine-2);
+  --line: rgb(11 11 13 / 0.12);
+  --line-strong: rgb(11 11 13 / 0.32);
+  --accent: var(--c-wine);
+  --accent-fill: var(--c-wine);
   --accent-deep: var(--c-wine);
 
   --btn-bg: var(--c-ink);
   --btn-fg: var(--c-paper);
-  --btn-hover-bg: var(--c-wine-2);
+  --btn-hover-bg: var(--c-wine);
   --btn-hover-fg: var(--c-paper);
-  --ghost-border: rgb(10 9 9 / 0.32);
+  --ghost-border: rgb(11 11 13 / 0.32);
   --ghost-hover-bg: var(--c-ink);
   --ghost-hover-fg: var(--c-paper);
 }
