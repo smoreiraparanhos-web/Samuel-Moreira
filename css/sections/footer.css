@@ -21,7 +21,7 @@
   white-space: nowrap;
 }
 
-.site-footer__wordmark span {
+.site-footer__dot {
   color: var(--c-glow);
 }
 

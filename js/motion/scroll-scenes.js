@@ -155,8 +155,45 @@
     SM.scheduler.onScroll(update);
   }
 
+  /* 4. Progresso genérico [data-scrub]: escreve --sp de 0 (o elemento entra
+     por baixo) a 1 (sai por cima). O CSS decide o que fazer com ele: a tela
+     dos projetos rola, o número do serviço se preenche. */
+  function scrubScene() {
+    const items = Array.from(document.querySelectorAll('[data-scrub]'));
+    if (!items.length || SM.env.reducedMotion.matches) return;
+
+    const active = new Set();
+
+    function measure(el) {
+      const box = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const value = clamp((vh - box.top) / (vh + box.height), 0, 1);
+      el.style.setProperty('--sp', value.toFixed(3));
+    }
+
+    function update() {
+      active.forEach(measure);
+    }
+
+    items.forEach((el) => {
+      SM.scheduler.watch(el, (visible) => {
+        if (visible) {
+          active.add(el);
+          measure(el);
+        } else {
+          active.delete(el);
+          measure(el); // fixa o estado final (0 ou 1) ao sair
+        }
+      });
+    });
+
+    SM.scheduler.onScroll(update);
+    window.addEventListener('resize', update, { passive: true });
+  }
+
   SM.scrollScenes = {
     init() {
+      scrubScene();
       heroScene();
       processScene();
       manifestoScene();

@@ -9,6 +9,7 @@
    </h2>
 
    • Elementos internos (como <em>) são preservados: o destaque continua.
+   • data-split="chars" divide por letra (assinatura do rodapé).
    • .w é a máscara (overflow: clip); .w__i é o que sobe de dentro dela.
    • Leitores de tela leem o aria-label com a frase inteira, não palavra a
      palavra.
@@ -32,7 +33,8 @@
   function splitNode(node, state) {
     Array.from(node.childNodes).forEach((child) => {
       if (child.nodeType === Node.TEXT_NODE) {
-        const parts = child.textContent.split(/(\s+)/);
+        // Modo "chars": cada letra é uma unidade; espaços continuam como texto
+        const parts = state.chars ? child.textContent.split(/(\s)|/) : child.textContent.split(/(\s+)/);
         const fragment = document.createDocumentFragment();
         parts.forEach((part) => {
           if (!part) return;
@@ -48,8 +50,11 @@
 
   function words(el) {
     if (el.dataset.splitDone) return;
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    splitNode(el, { index: 0 });
+    // Elementos já ocultos para leitores de tela não precisam do rótulo
+    if (el.getAttribute('aria-hidden') !== 'true') {
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    }
+    splitNode(el, { index: 0, chars: el.dataset.split === 'chars' });
     el.dataset.splitDone = 'true';
   }
 

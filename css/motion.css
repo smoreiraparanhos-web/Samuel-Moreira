@@ -66,6 +66,16 @@
   }
 
   /* 2. Escrita ------------------------------------------------------------- */
+  /* .w é a máscara: folga embaixo e à direita para acentos e itálicos não
+     serem cortados, compensada com margem negativa (o layout não muda). */
+  .js [data-split] .w {
+    display: inline-block;
+    overflow: clip;
+    padding: 0 0.06em 0.12em 0;
+    margin: 0 -0.06em -0.12em 0;
+    vertical-align: top;
+  }
+
   .js [data-split] .w__i {
     display: inline-block;
     transform: translate3d(0, 110%, 0);
@@ -75,6 +85,11 @@
 
   .js [data-split].is-visible .w__i {
     transform: none;
+  }
+
+  .js [data-split="chars"] .w__i {
+    transition-duration: 1.2s;
+    transition-delay: calc(var(--wi, 0) * 35ms);
   }
 
   /* 3. Revelação ----------------------------------------------------------- */
