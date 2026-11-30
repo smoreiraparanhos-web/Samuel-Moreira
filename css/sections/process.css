@@ -124,17 +124,16 @@
 
 /* Estados — só com JS e movimento permitido; sem isso, tudo aparece aceso */
 @media (prefers-reduced-motion: no-preference) {
-  .js .step .step__title,
-  .js .step .step__text {
-    opacity: 0.35;
-    transition: opacity 0.6s var(--ease-out);
+  /* Só o título muda: do cinza da paleta (legível) para a cor final.
+     O texto descritivo fica sempre no tom de leitura. */
+  .js .step .step__title {
+    color: var(--c-gray);
+    transition: color 0.6s var(--ease-out);
   }
 
   .js .step.is-active .step__title,
-  .js .step.is-active .step__text,
-  .js .step.is-done .step__title,
-  .js .step.is-done .step__text {
-    opacity: 1;
+  .js .step.is-done .step__title {
+    color: var(--fg);
   }
 }
 

@@ -1,6 +1,6 @@
 # Samuel Moreira — Soluções Digitais
 
-Site de apresentação de um estúdio digital independente. HTML semântico, CSS e JavaScript puros: sem build, sem dependências, sem frameworks.
+Site de apresentação de um estúdio digital independente. HTML semântico, CSS e JavaScript puros, sem frameworks. Um script de build (esbuild, só em desenvolvimento) junta e minifica os arquivos para publicação.
 
 Para ver: abra `index.html` no navegador (funciona por `file://`) ou rode um servidor local:
 
@@ -9,6 +9,22 @@ python3 -m http.server 8123
 ```
 
 Depois acesse `http://localhost:8123`.
+
+## Editando o site
+
+O site publicado carrega só `css/site.min.css` e `js/site.min.js`, gerados a partir de `css/` e `js/`. Depois de editar qualquer CSS ou JS:
+
+```bash
+npm install
+```
+
+(só na primeira vez)
+
+```bash
+npm run build
+```
+
+O build também atualiza a versão (`?v=`) dos arquivos no `index.html` e no `404.html`, para o navegador não usar uma cópia antiga, e recalcula o hash do script inline na política de segurança. **`js/config.js` não precisa de build**: edite e publique.
 
 ## Antes de publicar
 
@@ -27,6 +43,16 @@ Conferir no conteúdo (`index.html`):
 - **Kit digital**: o conteúdo ("Material digital pronto para usar", "Orientações de utilização") continua sendo um rascunho herdado. Troque pelo que você realmente entrega.
 - **Recursos "opcionais" e "sob orçamento"** nas Soluções (ex.: páginas adicionais, agendamento online, atualização por planilha): foram escritos a partir do que os seus projetos já demonstram. Revise se você quer oferecer cada um.
 - **Barbearia**: `https://smoreiraparanhos-web.github.io/rodriguesthebarber/` (confirmado pelo autor).
+
+## SEO, segurança e desempenho
+
+- **Título** com 54 caracteres e **meta descrição** com 153 (limites recomendados: 60 e 160).
+- **robots.txt**, **sitemap.xml** e **404.html** com a identidade do site. A 404 usa caminhos absolutos (`/Samuel-Moreira/...`) porque o GitHub Pages a serve em qualquer endereço inexistente.
+- **Dados estruturados** (`ProfessionalService`) só com o que o site já mostra: nome, telefone, imagem e GitHub.
+- **Content-Security-Policy** por meta tag: só recursos do próprio site, nenhum script de terceiros, script inline liberado por hash. Também `referrer` estrito e HTTPS forçado (HSTS, já fornecido pelo GitHub Pages).
+- **Limites do GitHub Pages** (não resolvíveis por código): não permite cabeçalhos HTTP próprios, então proteção contra exibição do site dentro de outro site (`frame-ancestors`/`X-Frame-Options`) e cache maior que 10 minutos exigem outra hospedagem (Cloudflare Pages, Netlify) ou um domínio próprio atrás da Cloudflare.
+- **Carregamento**: 1 CSS e 2 JS em vez de 32 arquivos; inicialização em três tempos (imediato, ocioso, após o load); fonte de títulos reduzida a 30 KB; capturas em 600/800/1200 px e 260/520 px com `srcset`.
+- **Lighthouse (celular), servido como no GitHub Pages**: Desempenho 97, Acessibilidade 100, Boas práticas 100, SEO 100. Antes: 85, 97, 100, 100.
 
 ## Conceito de texto
 
@@ -49,6 +75,7 @@ Cada um dos 7 projetos tem o link "Ver código" para o repositório público no 
 ```
 index.html              conteúdo e semântica (uma página, 11 seções)
 css/
+  site.min.css          GERADO pelo build: é o que o site carrega
   reset.css             normalização e regras de toque
   tokens.css            decisões de design: paleta, tipografia, espaço, movimento, temas
   base.css              fontes, tipografia base, layout, utilitários
@@ -56,7 +83,8 @@ css/
   components.css        botões, links, chips, marcadores, formulário
   sections/             um arquivo por seção, cada um com seus próprios breakpoints
 js/
-  config.js             ÚNICO arquivo que você edita para publicar
+  config.js             ÚNICO arquivo que você edita para publicar (sem build)
+  site.min.js           GERADO pelo build: é o que o site carrega
   core/env.js           o que o aparelho e o visitante permitem (movimento, ponteiro, energia)
   core/scheduler.js     um único requestAnimationFrame + observadores compartilhados
   motion/split.js       divide títulos em palavras animáveis (acessível)
@@ -71,6 +99,8 @@ js/
   ui/demos.js           anatomia, catálogo interativo, personalização, status dos projetos
   ui/contact.js         formulário → WhatsApp, botões de contato, rodapé
   main.js               orquestra a inicialização
+tools/build.mjs         junta e minifica CSS e JS; atualiza versões e o hash da CSP
+robots.txt, sitemap.xml, 404.html
 assets/
   fonts/                Bricolage Grotesque, Geist, Geist Mono, Newsreader Itálico (OFL, self-hosted)
   images/projects/      capturas reais dos projetos publicados (WebP)

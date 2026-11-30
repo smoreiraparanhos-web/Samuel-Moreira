@@ -31,13 +31,19 @@
   font-weight: 300;
 }
 
+/* Apagada = cinza da paleta (4.4:1, legível como texto grande); acesa = cor
+   final. Cor, não transparência: o estado inicial continua legível. */
 .js .manifesto .mw {
-  opacity: 0.14;
-  transition: opacity 0.35s var(--ease-out);
+  color: var(--c-gray);
+  transition: color 0.35s var(--ease-out);
 }
 
 .js .manifesto .mw.is-lit {
-  opacity: 1;
+  color: var(--fg);
+}
+
+.js .manifesto .accent-serif .mw.is-lit {
+  color: var(--accent);
 }
 
 .manifesto__sign {
