@@ -346,6 +346,18 @@
   overflow: clip;
 }
 
+/* Saída: cada linha sobe em velocidade própria e o texto de apoio some antes
+   do título. Só existe com movimento permitido (--explode fica em 0 sem ele). */
+.hero__line { translate: 0 calc(var(--explode) * var(--lift, 0rem)); }
+.hero__line:nth-child(1) { --lift: -3rem; }
+.hero__line:nth-child(2) { --lift: -6rem; }
+.hero__line:nth-child(3) { --lift: -9rem; }
+
+.hero__bottom {
+  opacity: calc(1 - var(--explode) * 1.8);
+  translate: 0 calc(var(--explode) * -4rem);
+}
+
 .hero__title .accent-serif {
   font-weight: 300;
   letter-spacing: -0.035em;
@@ -494,19 +506,10 @@
   font-weight: 400;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* A trilha é duplicada pelo JS; desloca-se metade da largura e recomeça sem salto */
-  .ticker__track.is-looping {
-    animation: ticker 48s linear infinite;
-  }
-
-  .ticker:hover .ticker__track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes ticker {
-  to { transform: translate3d(-50%, 0, 0); }
+/* A trilha é movida por loops.js: velocidade base + impulso da rolagem,
+   com o sentido acompanhando a direção em que o visitante rola. */
+.ticker__track.is-looping {
+  will-change: transform;
 }
 
 /* ---- Telas pequenas: composição mais contida ---------------------------------------------- */

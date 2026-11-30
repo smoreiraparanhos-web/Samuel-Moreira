@@ -32,6 +32,10 @@
   line-height: 0.8;
   letter-spacing: -0.06em;
   -webkit-text-stroke: 1px var(--line-strong);
+  /* O vinho sobe por dentro do contorno conforme o serviço atravessa a tela */
+  background: linear-gradient(to top, var(--c-glow) calc(clamp(0, (var(--sp, 0) - 0.2) * 1.7, 1) * 100%), transparent 0);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .service__title {

@@ -84,7 +84,11 @@ assets/
 
 **Revelação por máscara observa o pai.** Um elemento com `clip-path: inset(100%)` tem área visível zero e o `IntersectionObserver` nunca o veria entrar. Por isso `reveal.js` observa o elemento pai na variante `mask`.
 
-**Capturas reais.** As prévias dos projetos são screenshots dos sites publicados (Chromium, 1440×900 e 390×844), convertidas para WebP com `srcset`. Nada foi desenhado para parecer uma tela real.
+**Progresso de rolagem genérico.** Qualquer elemento com `data-scrub` recebe `--sp` (0 quando entra por baixo, 1 quando sai por cima), calculado só enquanto está visível. O CSS decide o efeito: a tela dos projetos rola a captura da página inteira, o número de cada serviço se enche de vinho. Novo efeito de rolagem = um atributo no HTML + uma regra no CSS, sem JavaScript novo.
+
+**Faixa com inércia.** A faixa de segmentos não é uma animação CSS fixa: anda devagar sozinha, ganha impulso proporcional à velocidade da rolagem, segue a direção dela e desacelera aos poucos.
+
+**Capturas reais.** As prévias dos projetos são screenshots dos sites publicados: página inteira no navegador (1440px de largura, recortada em 3240px de altura, convertida para 1200×2700 em WebP) e primeira tela no celular (390×844). Nada foi desenhado para parecer uma tela real.
 
 **Contato honesto.** Sem número configurado, o formulário não simula envio: mostra a mensagem organizada e oferece copiá-la.
 

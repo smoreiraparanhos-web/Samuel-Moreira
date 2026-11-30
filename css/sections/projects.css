@@ -86,11 +86,19 @@
   max-width: 60%;
 }
 
-/* A captura acompanha o ponteiro um pouco mais que a moldura: sensação de profundidade */
-.device--browser img {
-  translate: calc(var(--px) * -0.4) calc(var(--py) * -0.4);
-  scale: 1.02;
-  transition: translate 0.9s var(--ease-out);
+/* Tela que rola: a captura é a página inteira (1200×2700) e desliza dentro
+   da janela 16:10 conforme a moldura atravessa a tela (--sp, de 0 a 1, vindo
+   de scroll-scenes.js). O visitante vê o site real sendo percorrido.
+   Curso máximo: (2700 − 1200/1.6) / 2700 = 72,2% da altura da imagem.
+   O trecho útil vai de 20% a 80% do percurso: começa e termina parado. */
+.device__screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.device__screen img {
+  translate: 0 calc(clamp(0, (var(--sp, 0) - 0.2) / 0.6, 1) * -72.2%);
+  transition: translate 0.35s var(--ease-out);
 }
 
 .device--phone {
