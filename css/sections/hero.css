@@ -171,6 +171,13 @@
   z-index: 1;
 }
 
+/* No celular os aparelhos ficam menores e mais altos, para não encostar no texto */
+@media (max-width: 47.99rem) {
+  .showcase__phone { --w: 35%; top: 45%; }
+  .showcase__phone--l,
+  .showcase__phone--r { --w: 27%; top: 48%; }
+}
+
 /* ---- Fragmentos tipográficos ------------------------------------------------------ */
 
 .frag {
