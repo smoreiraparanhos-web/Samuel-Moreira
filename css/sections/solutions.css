@@ -231,7 +231,7 @@
 
 @media (min-width: 64rem) {
   .offer__scale {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding-left: 0;
     padding-top: 2rem;
   }

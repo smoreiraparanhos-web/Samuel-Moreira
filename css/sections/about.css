@@ -1,6 +1,6 @@
 /* ==========================================================================
    about.css — Sobre
-   O monograma ocupa o lugar de uma foto: a órbita gira devagar e o ponto
+   A foto fica dentro da órbita: o anel tracejado gira devagar e o ponto
    percorre o círculo em sentido contrário, em velocidade própria.
    ========================================================================== */
 
@@ -73,21 +73,15 @@
   }
 }
 
-.monogram__mark {
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 3rem + 8vw, 9rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.08em;
-}
-
-.monogram__mark i {
-  display: inline-block;
-  width: 0.16em;
-  height: 0.16em;
-  margin-left: 0.04em;
+.monogram__photo {
+  position: absolute;
+  inset: 14%;
+  width: 72%;
+  height: 72%;
   border-radius: 50%;
-  background: var(--c-glow);
+  object-fit: cover;
+  object-position: 45% 30%;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 24px 60px -20px rgb(0 0 0 / 0.7);
 }
 
 .about__caption {

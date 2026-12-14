@@ -107,7 +107,7 @@
   }
 
   function projectStatus() {
-    const labels = { demo: 'Projeto de portfólio', delivered: 'Trabalho realizado' };
+    const labels = { demo: 'Projeto conceito', delivered: 'Trabalho realizado' };
     const demos = (SM.config && SM.config.demos) || {};
     document.querySelectorAll('[data-demo]').forEach((card) => {
       const entry = demos[card.dataset.demo];

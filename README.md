@@ -1,6 +1,6 @@
-# Samuel Moreira — Soluções Digitais
+# Samuel Paranhos — Sites para negócios locais
 
-Site de apresentação de um estúdio digital independente. HTML semântico, CSS e JavaScript puros: sem build, sem dependências, sem frameworks.
+Site de trabalho do Samuel Paranhos, que faz sites para o comércio de Eldorado do Sul e região. HTML semântico, CSS e JavaScript puros: sem build, sem dependências, sem frameworks.
 
 Para ver: abra `index.html` no navegador (funciona por `file://`) ou rode um servidor local:
 
@@ -19,30 +19,25 @@ Tudo que depende de você está em **`js/config.js`**. Campo vazio = o item corr
 | Número do WhatsApp | `whatsappNumber` (configurado: `51996263127`) | Se esvaziado, botões levam ao formulário e o formulário oferece copiar a mensagem, sem fingir envio |
 | E-mail | `email` | Bloco de contato do rodapé fica oculto |
 | Redes | `social` | Bloco de redes do rodapé fica oculto. O GitHub (`github.com/smoreiraparanhos-web`) já está preenchido |
-| Status dos projetos | `demos` (`'demo'` ou `'delivered'`) | Todos aparecem como "Projeto de portfólio". Use `'delivered'` só para trabalho de fato entregue a um cliente |
+| Status dos projetos | `demos` (`'demo'` ou `'delivered'`) | Sem status, o selo fica como está no HTML. "demo" mostra "Projeto conceito". Use `'delivered'` só para trabalho de fato entregue a um cliente |
 
 Conferir no conteúdo (`index.html`):
 
-- **Preços** mantidos do projeto anterior: Site comercial R$ 597, Landing page R$ 397, Kit digital R$ 39 (todos "a partir de"). Catálogo, loja virtual e manutenção aparecem como "sob orçamento" / "sob consulta" porque não havia valor definido.
-- **Kit digital**: o conteúdo ("Material digital pronto para usar", "Orientações de utilização") continua sendo um rascunho herdado. Troque pelo que você realmente entrega.
-- **Recursos "opcionais" e "sob orçamento"** nas Soluções (ex.: páginas adicionais, agendamento online, atualização por planilha): foram escritos a partir do que os seus projetos já demonstram. Revise se você quer oferecer cada um.
+- **Preços** aprovados em 14/12/2026: Essencial R$ 690, Profissional R$ 1.290, Premium a partir de R$ 2.490 e Manutenção R$ 99/mês (opcional). O que entra em cada pacote está na seção Preços; revise se quiser mudar algo.
+- **Trabalhos**: Rodrigues TheBarber é cliente real (`delivered`). Lume Pizzaria, Tostado Burger, Locomotiva, JM Açaí e BM Eletrônicos são projetos conceito (`demo`). Acsa entra quando houver fotos reais dos vestidos; Maré de Essências fica de fora enquanto vira loja.
 - **Barbearia**: `https://smoreiraparanhos-web.github.io/rodriguesthebarber/` (confirmado pelo autor).
 
 ## Conceito de texto
 
-**"Você sonha. Eu realizo."** é a frase do hero e assina o rodapé. O manifesto ("Não basta estar na internet. Sua marca precisa ter presença…") acende palavra por palavra na rolagem; Sobre e Contato usam os textos do briefing de reformulação. As demais seções falam de forma objetiva sobre serviço, processo e preço.
+O hero fala com o dono do negócio: **"Seu cliente acha, marca e pede."** Os textos evitam termos técnicos; o que é técnico fica nas Dúvidas frequentes, em linguagem simples.
 
 ## Ordem da página
 
-Hero → faixa de segmentos → Manifesto → 01 Projetos → 02 Soluções digitais (5, cada uma com benefício prático e característica técnica) → 03 Como funciona → 04 Investimento → 05 Diferenciais → 06 Sobre → 07 Dúvidas frequentes → 08 Contato.
+Hero → faixa de segmentos → Manifesto → 01 Trabalhos → 02 O que dá para fazer (5 tipos de site, em linguagem de comerciante) → 03 Como funciona → 04 Preços → 05 Sobre → 06 Dúvidas frequentes → 07 Contato.
 
 ## Paleta
 
 Os seis valores do briefing (`#0B0B0D`, `#17171B`, `#777780`, `#F5F4F1`, `#8E2438`, `#B52E45`) são usados exatamente em fundos, superfícies, botões e destaques. O cinza e o vinho originais não alcançam o contraste mínimo de 4.5:1 em texto pequeno (4.0–4.4:1 e 3.2:1), então existem três tons de leitura derivados em `tokens.css`: `#8E8E97` (cinza sobre escuro), `#5E5E66` (cinza sobre claro) e `#E35A71` (vinho sobre escuro).
-
-## Código aberto
-
-Cada um dos 7 projetos tem o link "Ver código" para o repositório público no GitHub, e a seção de Projetos tem um link para o perfil com todos os repositórios. Os outros repositórios da conta (Luna, LS-Store, gas-de-bairro etc.) não aparecem individualmente, por escolha de curadoria.
 
 ## Estrutura
 

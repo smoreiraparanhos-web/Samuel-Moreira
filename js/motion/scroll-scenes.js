@@ -1,8 +1,8 @@
 /* ==========================================================================
    motion/scroll-scenes.js — Cenas ligadas à posição da rolagem
 
-   1. Hero: as placas da vista explodida se afastam conforme o visitante
-      desce (--explode de 0 a 1). Revela a "construção" da interface.
+   1. Hero: os celulares da vitrine abrem em leque conforme o visitante
+      desce (--explode de 0 a 1).
    2. Processo: a linha se preenche (--progress) e a etapa que cruza o
       centro da tela fica ativa; o contador fixo acompanha.
 
