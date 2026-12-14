@@ -24,12 +24,12 @@ window.SM.config = {
   defaultMessage: 'Vim pelo seu site e gostaria de falar sobre um projeto.',
 
   /* E-mail público (opcional). Aparece no rodapé quando preenchido. */
-  email: '',
+  email: 'smoreiraparanhos@gmail.com',
 
   /* Redes sociais (opcional). Endereço completo, começando por https://
      Só aparecem no rodapé as redes preenchidas. */
   social: {
-    instagram: '',
+    instagram: 'https://www.instagram.com/smp_paranhos/',
     linkedin: '',
     github: 'https://github.com/smoreiraparanhos-web',
   },
