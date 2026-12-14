@@ -33,7 +33,7 @@ O hero fala com o dono do negócio: **"Seu cliente acha, marca e pede."** Os tex
 
 ## Ordem da página
 
-Hero → faixa de segmentos → Manifesto → 01 Trabalhos → 02 Soluções digitais (5, cada uma com benefício prático e característica técnica) → 03 Como funciona → 04 Preços → 05 Diferenciais → 06 Sobre → 07 Dúvidas frequentes → 08 Contato.
+Hero → faixa de segmentos → Manifesto → 01 Trabalhos → 02 O que dá para fazer (5 tipos de site, em linguagem de comerciante) → 03 Como funciona → 04 Preços → 05 Sobre → 06 Dúvidas frequentes → 07 Contato.
 
 ## Paleta
 

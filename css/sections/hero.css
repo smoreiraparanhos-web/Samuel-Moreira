@@ -4,14 +4,14 @@
    Camadas, de trás para frente:
    1. .hero__field   canvas com pontos e conexões em deriva lenta (hero-field.js)
    2. .hero__orbit   órbita com um ponto que percorre a elipse sem parar
-   3. .stack         vista explodida de uma interface em quatro placas
+   3. .showcase      três sites publicados, em celulares
    4. .frag          fragmentos tipográficos flutuando em profundidades diferentes
    5. .hero__content texto e ações
 
    Três fontes de movimento se somam sem conflito porque cada uma usa uma
    propriedade diferente:
    • ponteiro → `translate` no [data-depth]           (pointer.js)
-   • rolagem  → `--explode` separa as placas           (scroll-scenes.js)
+   • rolagem  → `--explode` abre o leque de celulares  (scroll-scenes.js)
    • deriva   → `transform` animado no .drift interno  (motion.css)
    ========================================================================== */
 
@@ -49,7 +49,7 @@
 /* Área da composição. No celular ocupa o alto da tela, acima do texto. */
 .hero__orbit,
 .hero__orbit-dot,
-.stack {
+.showcase {
   position: absolute;
   top: calc(var(--header-h) + 2vh);
   left: 50%;
@@ -106,180 +106,69 @@
   to   { offset-distance: 100%; }
 }
 
-/* ---- Vista explodida ------------------------------------------------------------ */
+/* ---- Vitrine: três sites publicados em celulares ---------------------------------
+   O da frente é o trabalho real (barbearia); os de trás são projetos conceito.
+   Cada celular combina três movimentos sem conflito:
+   • ponteiro → `translate` no figure            (pointer.js)
+   • rolagem  → `transform` abre o leque          (--explode, scroll-scenes.js)
+   • deriva   → `transform` no .drift interno      (motion.css)                    */
 
-.stack {
-  --gap: 11%;
-}
-
-.stack__plane {
+.showcase__phone {
+  --w: 40%;
+  --x: 0%;
+  --r: 0deg;
+  --spread: 0%;
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  /* Centraliza a pilha (z de 0 a 3 → -1.5 a 1.5) e afasta as placas com a rolagem */
-  transform: translate3d(0, calc((1.5 - var(--z)) * var(--gap) * (1 + var(--explode) * 1.6)), 0);
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  margin: 0;
+  transform:
+    translate(-50%, -50%)
+    translateX(calc(var(--x) + var(--spread) * var(--explode)))
+    rotate(calc(var(--r) * (1 + var(--explode) * 0.6)));
   transition: transform 0.2s linear;
 }
 
-.stack__float {
-  position: relative;
-  display: grid;
-  place-items: center;
+.showcase__phone .drift {
+  padding: 0.3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: clamp(1rem, 0.7rem + 1vw, 1.6rem);
+  background: var(--c-ink);
+  box-shadow: 0 2.5rem 4rem -1.5rem rgb(0 0 0 / 0.9);
+}
+
+.showcase__phone img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  border-radius: clamp(0.75rem, 0.5rem + 0.9vw, 1.3rem);
 }
 
-/* Placa: um retângulo em projeção isométrica (topo de um cubo) */
-.plate {
-  position: relative;
-  width: 58%;
-  aspect-ratio: 1.3;
-  border: 1px solid rgb(245 244 241 / 0.22);
-  border-radius: 0.9rem;
-  background: rgb(23 23 27 / 0.55);
-  transform: rotateX(58deg) rotateZ(-42deg);
-  box-shadow: 0 2.5rem 3rem -1.5rem rgb(0 0 0 / 0.7);
+.showcase__phone--l {
+  --w: 31%;
+  --x: -58%;
+  --r: -9deg;
+  --spread: -14%;
+  top: 54%;
 }
 
-.plate__tag {
-  position: absolute;
-  top: 46%;
-  right: 2%;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--c-ash);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  opacity: calc(0.35 + var(--explode) * 1.6);
+.showcase__phone--r {
+  --w: 31%;
+  --x: 58%;
+  --r: 9deg;
+  --spread: 14%;
+  top: 54%;
 }
 
-.plate__tag::before {
-  content: "";
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
+/* Os de trás ficam mais escuros, para o trabalho real liderar a leitura */
+.showcase__phone--l img,
+.showcase__phone--r img {
+  filter: brightness(0.62) saturate(0.85);
 }
 
-/* 01 · estrutura: colunas do grid */
-.plate--grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6%;
-  padding: 6%;
-  background: rgb(23 23 27 / 0.3);
-}
-
-.plate--grid i {
-  border-inline: 1px solid rgb(227 90 113 / 0.35);
-  background: rgb(227 90 113 / 0.06);
-}
-
-/* 02 · layout: blocos de wireframe */
-.plate--wire {
-  display: grid;
-  grid-template: 10% 34% 1fr / repeat(3, 1fr);
-  gap: 6%;
-  padding: 7%;
-  border-style: dashed;
-}
-
-.plate--wire b {
-  border: 1px dashed rgb(245 244 241 / 0.35);
-  border-radius: 0.3rem;
-}
-
-.plate--wire b:nth-child(1) { grid-column: 1 / -1; }
-.plate--wire b:nth-child(2) { grid-column: 1 / -1; }
-
-/* 03 · interface: tipografia, cor e ação */
-.plate--ui {
-  display: flex;
-  flex-direction: column;
-  gap: 6%;
-  padding: 8%;
-  border-color: rgb(245 244 241 / 0.3);
-  background: linear-gradient(160deg, #232328, #17171b);
-}
-
-.plate__nav {
-  display: flex;
-  gap: 6%;
-}
-
-.plate__nav i {
-  width: 14%;
-  height: 0.25rem;
-  border-radius: 1px;
-  background: rgb(245 244 241 / 0.4);
-}
-
-.plate__nav i:first-child {
-  width: 22%;
-  margin-right: auto;
-  background: var(--c-paper);
-}
-
-.plate__title {
-  color: var(--c-paper);
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 1rem + 2.4vw, 3rem);
-  font-style: italic;
-  line-height: 1;
-}
-
-.plate__line {
-  height: 0.25rem;
-  border-radius: 1px;
-  background: rgb(245 244 241 / 0.3);
-}
-
-.plate__line--short { width: 60%; }
-
-.plate__btn {
-  width: 42%;
-  height: 14%;
-  margin-top: auto;
-  border-radius: 99px;
-  background: var(--c-wine);
-}
-
-/* 04 · interação: cursor e o pulso de um toque */
-.plate--touch {
-  border-color: transparent;
-  background: none;
-  box-shadow: none;
-}
-
-.plate__cursor {
-  position: absolute;
-  left: 22%;
-  bottom: 18%;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background: var(--c-paper);
-  box-shadow: 0 0 0 5px rgb(245 244 241 / 0.12);
-}
-
-.plate__ripple {
-  position: absolute;
-  left: calc(22% - 0.45rem);
-  bottom: calc(18% - 0.45rem);
-  width: 1.8rem;
-  height: 1.8rem;
-  border: 1px solid var(--c-glow);
-  border-radius: 50%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .plate__ripple {
-    animation: pulse-ring 2.8s var(--ease-out) infinite;
-  }
+.showcase__phone--front {
+  z-index: 1;
 }
 
 /* ---- Fragmentos tipográficos ------------------------------------------------------ */
@@ -516,7 +405,7 @@
 
 @media (max-height: 40rem) and (max-width: 47.99rem) {
   .hero__content { padding-top: 34vh; }
-  .hero__orbit, .hero__orbit-dot, .stack { width: 20rem; margin-left: -10rem; opacity: 0.7; }
+  .hero__orbit, .hero__orbit-dot, .showcase { width: 20rem; margin-left: -10rem; opacity: 0.7; }
 }
 
 /* ---- Tablet ------------------------------------------------------------------------------- */
@@ -524,7 +413,7 @@
 @media (min-width: 48rem) {
   .hero__orbit,
   .hero__orbit-dot,
-  .stack {
+  .showcase {
     top: calc(var(--header-h) + 2vh);
     left: auto;
     right: 2vw;
@@ -554,7 +443,7 @@
 @media (min-width: 64rem) {
   .hero__orbit,
   .hero__orbit-dot,
-  .stack {
+  .showcase {
     top: 50%;
     right: 0;
     width: min(41vw, 40rem);

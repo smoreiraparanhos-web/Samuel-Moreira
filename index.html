@@ -39,7 +39,6 @@
   <link rel="stylesheet" href="css/sections/services.css">
   <link rel="stylesheet" href="css/sections/projects.css">
   <link rel="stylesheet" href="css/sections/process.css">
-  <link rel="stylesheet" href="css/sections/differentials.css">
   <link rel="stylesheet" href="css/sections/solutions.css">
   <link rel="stylesheet" href="css/sections/about.css">
   <link rel="stylesheet" href="css/sections/faq.css">
@@ -132,42 +131,28 @@
         </svg>
         <span class="hero__orbit-dot" data-depth="0.15"></span>
 
-        <div class="stack" data-stack>
-          <div class="stack__plane" data-depth="0.25" style="--z:0">
-            <div class="stack__float drift" style="--fd:11s;--fa:6px">
-              <div class="plate plate--grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <span class="plate__tag">01 · seu negócio</span>
+        <div class="showcase" data-stack>
+          <figure class="showcase__phone showcase__phone--l" data-depth="0.35">
+            <div class="drift" style="--fd:12s;--fa:7px;--fdl:-5s">
+              <img src="assets/images/projects/tostado-mobile.webp" width="520" height="1125" decoding="async" alt="">
             </div>
-          </div>
-          <div class="stack__plane" data-depth="0.45" style="--z:1">
-            <div class="stack__float drift" style="--fd:9s;--fa:9px;--fdl:-2s">
-              <div class="plate plate--wire"><b></b><b></b><b></b><b></b><b></b></div>
-              <span class="plate__tag">02 · preços e horários</span>
+          </figure>
+          <figure class="showcase__phone showcase__phone--r" data-depth="0.5">
+            <div class="drift" style="--fd:10s;--fa:8px;--fdl:-2s">
+              <img src="assets/images/projects/jm-mobile.webp" width="520" height="1125" decoding="async" alt="">
             </div>
-          </div>
-          <div class="stack__plane" data-depth="0.7" style="--z:2">
-            <div class="stack__float drift" style="--fd:12s;--fa:7px;--fdl:-5s">
-              <div class="plate plate--ui">
-                <span class="plate__nav"><i></i><i></i><i></i></span>
-                <span class="plate__title">Aa</span>
-                <span class="plate__line"></span><span class="plate__line plate__line--short"></span>
-                <span class="plate__btn"></span>
-              </div>
-              <span class="plate__tag">03 · sua marca</span>
+          </figure>
+          <figure class="showcase__phone showcase__phone--front" data-depth="0.8">
+            <div class="drift" style="--fd:9s;--fa:9px">
+              <img src="assets/images/projects/barber-mobile.webp" width="520" height="1125" fetchpriority="high" decoding="async" alt="">
             </div>
-          </div>
-          <div class="stack__plane" data-depth="1" style="--z:3">
-            <div class="stack__float drift" style="--fd:8s;--fa:11px;--fdl:-3s">
-              <div class="plate plate--touch"><span class="plate__cursor"></span><span class="plate__ripple"></span></div>
-              <span class="plate__tag">04 · pedido no WhatsApp</span>
-            </div>
-          </div>
+          </figure>
         </div>
 
         <span class="frag drift frag--a" data-depth="0.6" style="--fd:14s;--fa:12px">aberto agora</span>
-        <span class="frag drift frag--b" data-depth="0.9" style="--fd:10s;--fa:9px;--fdl:-4s">agendar</span>
-        <span class="frag drift frag--c" data-depth="0.35" style="--fd:16s;--fa:14px;--fdl:-7s">cardápio</span>
-        <span class="frag drift frag--d" data-depth="0.8" style="--fd:12s;--fa:8px;--fdl:-2s">★ 5,0</span>
+        <span class="frag drift frag--b" data-depth="0.9" style="--fd:10s;--fa:9px;--fdl:-4s">horário marcado</span>
+        <span class="frag drift frag--c" data-depth="0.35" style="--fd:16s;--fa:14px;--fdl:-7s">pedido no WhatsApp</span>
+        <span class="frag drift frag--d" data-depth="0.8" style="--fd:12s;--fa:8px;--fdl:-2s">avaliações do Google</span>
       </div>
 
       <div class="hero__content container">
@@ -393,9 +378,9 @@
     <section class="section services" id="solucoes" aria-labelledby="solucoes-title" data-spy="solucoes">
       <div class="container">
         <header class="section-head section-head--split">
-          <p class="eyebrow" data-reveal><span>02</span> Soluções digitais</p>
-          <h2 class="section-title" id="solucoes-title" data-split>O que eu desenvolvo para o seu <em class="accent-serif">negócio.</em></h2>
-          <p class="section-lead" data-reveal>Cada tipo de projeto resolve uma necessidade diferente. Os recursos de cada um são definidos no escopo, antes de começar.</p>
+          <p class="eyebrow" data-reveal><span>02</span> O que dá para fazer</p>
+          <h2 class="section-title" id="solucoes-title" data-split>O que o seu site pode <em class="accent-serif">fazer.</em></h2>
+          <p class="section-lead" data-reveal>Cada negócio precisa de uma coisa. Antes de começar, a gente combina o que entra no seu.</p>
         </header>
 
         <div class="service-list">
@@ -404,18 +389,16 @@
           <article class="service" aria-labelledby="sv1-title">
             <div class="service__body">
               <p class="service__num" aria-hidden="true" data-scrub>01</p>
-              <h3 class="service__title" id="sv1-title">Landing pages</h3>
-              <p class="service__desc">Páginas estratégicas para apresentar produtos, serviços, campanhas e propostas comerciais.</p>
+              <h3 class="service__title" id="sv1-title">Uma página para divulgar</h3>
+              <p class="service__desc">Para uma promoção, um serviço novo ou o link da bio do Instagram.</p>
               <dl class="service__facts">
                 <div><dt>Na prática</dt><dd>Toda a página conduz o visitante a uma única ação: chamar no WhatsApp ou preencher um formulário.</dd></div>
-                <div><dt>Por dentro</dt><dd>Carregamento leve e hierarquia pensada primeiro para o celular, de onde costuma vir o tráfego de anúncios e redes sociais.</dd></div>
               </dl>
               <ul class="aspects aspects--static" role="list" aria-label="O que envolve">
-                <li>Comunicação objetiva</li>
-                <li>Hierarquia de informações</li>
-                <li>Chamadas para ação</li>
-                <li>Formulários</li>
-                <li>Experiência mobile</li>
+                <li>Texto direto</li>
+                <li>Botão do WhatsApp</li>
+                <li>Formulário de contato</li>
+                <li>Feita para o celular</li>
               </ul>
             </div>
             <div class="service__visual" aria-hidden="true">
@@ -442,21 +425,20 @@
           <article class="service service--reverse" aria-labelledby="sv2-title" data-anatomy>
             <div class="service__body">
               <p class="service__num" aria-hidden="true" data-scrub>02</p>
-              <h3 class="service__title" id="sv2-title">Sites institucionais</h3>
-              <p class="service__desc">Presença digital profissional para empresas, prestadores de serviços e negócios locais.</p>
+              <h3 class="service__title" id="sv2-title">O site do seu negócio</h3>
+              <p class="service__desc">Tudo o que o cliente pergunta antes de ir até você, num endereço só.</p>
               <dl class="service__facts">
                 <div><dt>Na prática</dt><dd>Quem procura por você encontra, em um só lugar, o que você faz, como trabalha e como falar com você.</dd></div>
-                <div><dt>Por dentro</dt><dd>Organizado para o Google entender o que você oferece e mostrar o seu negócio nas buscas.</dd></div>
               </dl>
               <ul class="aspects" role="list" aria-label="O que envolve">
-                <li><button type="button" class="aspect" data-part="info">Organização de informações</button></li>
-                <li><button type="button" class="aspect" data-part="services">Apresentação de serviços</button></li>
-                <li><button type="button" class="aspect" data-part="identity">Identidade visual</button></li>
-                <li><button type="button" class="aspect" data-part="nav">Navegação</button></li>
+                <li><button type="button" class="aspect" data-part="info">Horário e endereço</button></li>
+                <li><button type="button" class="aspect" data-part="services">Serviços e preços</button></li>
+                <li><button type="button" class="aspect" data-part="identity">Cores da sua marca</button></li>
+                <li><button type="button" class="aspect" data-part="nav">Menu</button></li>
                 <li><button type="button" class="aspect" data-part="contact">Contato</button></li>
-                <li><button type="button" class="aspect" data-part="responsive">Experiência responsiva</button></li>
+                <li><button type="button" class="aspect" data-part="responsive">Celular e computador</button></li>
               </ul>
-              <p class="service__hint">Selecione um item para ver onde ele aparece no esboço.</p>
+              <p class="service__hint">Toque num item para ver onde ele fica no site.</p>
             </div>
             <div class="service__visual" aria-hidden="true">
               <div class="anatomy" data-anatomy-view>
@@ -480,18 +462,17 @@
           <article class="service" aria-labelledby="sv3-title">
             <div class="service__body">
               <p class="service__num" aria-hidden="true" data-scrub>03</p>
-              <h3 class="service__title" id="sv3-title">Catálogos digitais</h3>
-              <p class="service__desc">Organização de produtos, categorias e informações para facilitar a apresentação e a consulta.</p>
+              <h3 class="service__title" id="sv3-title">Catálogo com pedido no WhatsApp</h3>
+              <p class="service__desc">Seus produtos com foto e preço, separados por categoria.</p>
               <dl class="service__facts">
-                <div><dt>Na prática</dt><dd>O cliente escolhe sozinho e envia o pedido pronto pelo WhatsApp, sem você repetir fotos e explicações a cada conversa.</dd></div>
-                <div><dt>Por dentro</dt><dd>Busca e filtros rápidos, e os produtos podem ser atualizados por uma planilha, sem mexer no site.</dd></div>
+                <div><dt>Na prática</dt><dd>O cliente escolhe sozinho e envia o pedido pronto pelo WhatsApp, sem você repetir fotos e explicações a cada conversa. Os preços podem mudar por uma planilha, sem mexer no site.</dd></div>
               </dl>
               <ul class="aspects aspects--static" role="list" aria-label="O que envolve">
-                <li>Catálogo de produtos</li>
+                <li>Fotos e preços</li>
                 <li>Categorias</li>
-                <li>Busca e filtros</li>
-                <li>Sacola de compras</li>
-                <li>Integração com WhatsApp</li>
+                <li>Busca</li>
+                <li>Sacola</li>
+                <li>Pedido no WhatsApp</li>
               </ul>
             </div>
             <div class="service__visual">
@@ -528,18 +509,17 @@
           <article class="service service--reverse" aria-labelledby="sv4-title">
             <div class="service__body">
               <p class="service__num" aria-hidden="true" data-scrub>04</p>
-              <h3 class="service__title" id="sv4-title">Lojas virtuais</h3>
-              <p class="service__desc">Experiências de comércio eletrônico, com estrutura para catálogo, carrinho e integração de pagamento conforme o escopo contratado.</p>
+              <h3 class="service__title" id="sv4-title">Loja com pagamento online</h3>
+              <p class="service__desc">O cliente compra e paga no site, por Pix ou cartão.</p>
               <dl class="service__facts">
                 <div><dt>Na prática</dt><dd>A venda acontece no próprio site, a qualquer hora, com o pedido organizado do começo ao fim.</dd></div>
-                <div><dt>Por dentro</dt><dd>Pagamento por plataforma externa, com cadastro e taxas próprias, e estrutura de pedidos definida no escopo.</dd></div>
               </dl>
               <ul class="aspects aspects--static" role="list" aria-label="O que pode envolver">
                 <li>Catálogo e carrinho</li>
-                <li>Estrutura de pedidos</li>
-                <li>Integração com meios de pagamento <span class="aspects__flag">serviço externo</span></li>
+                <li>Controle dos pedidos</li>
+                <li>Pix e cartão <span class="aspects__flag">taxa da plataforma de pagamento</span></li>
               </ul>
-              <p class="service__note">Os recursos dependem do escopo e da infraestrutura contratada. Um catálogo com pedido pelo WhatsApp e uma loja com pagamento online são projetos diferentes, com custos diferentes.</p>
+              <p class="service__note">Loja com pagamento online tem orçamento à parte, porque envolve cadastro e taxas da plataforma de pagamento.</p>
             </div>
             <div class="service__visual" aria-hidden="true">
               <div class="checkout" data-loop>
@@ -557,17 +537,16 @@
           <article class="service" aria-labelledby="sv5-title">
             <div class="service__body">
               <p class="service__num" aria-hidden="true" data-scrub>05</p>
-              <h3 class="service__title" id="sv5-title">Projetos personalizados</h3>
-              <p class="service__desc">Soluções digitais construídas conforme as necessidades específicas de cada negócio.</p>
+              <h3 class="service__title" id="sv5-title">Algo do seu jeito</h3>
+              <p class="service__desc">Quando o negócio precisa de algo que não está nos pacotes.</p>
               <dl class="service__facts">
-                <div><dt>Na prática</dt><dd>Em vez de adaptar o negócio a um modelo pronto, a estrutura é desenhada para o que você precisa.</dd></div>
-                <div><dt>Por dentro</dt><dd>Integrações escolhidas pelo problema que resolvem, como o agendamento da barbearia e o catálogo por planilha da BM Eletrônicos.</dd></div>
+                <div><dt>Na prática</dt><dd>Como a agenda de horários da barbearia: o site é pensado para o que você precisa, e não o contrário.</dd></div>
               </dl>
               <ul class="aspects aspects--static" role="list" aria-label="O que pode envolver">
-                <li>Aplicação de identidade visual</li>
-                <li>Revisão de conteúdo e estrutura</li>
-                <li>Novas seções e recursos</li>
-                <li>Melhorias de desempenho e acessibilidade</li>
+                <li>Agenda de horários</li>
+                <li>Página para cada produto</li>
+                <li>Novas seções</li>
+                <li>Reforma de site antigo</li>
               </ul>
             </div>
             <div class="service__visual">
@@ -760,95 +739,6 @@
       </div>
     </section>
 
-    <!-- ====================================================== DIFERENCIAIS -->
-    <section class="section differentials" id="diferenciais" aria-labelledby="diferenciais-title" data-spy="sobre">
-      <div class="container">
-        <header class="section-head section-head--split">
-          <p class="eyebrow" data-reveal><span>05</span> Diferenciais</p>
-          <h2 class="section-title" id="diferenciais-title" data-split>Um bom site vai além da aparência. <em class="accent-serif">Ele funciona.</em></h2>
-          <p class="section-lead" data-reveal>Argumentos concretos, não promessas: cada um destes pontos pode ser conferido nos projetos publicados.</p>
-        </header>
-
-        <ol class="pillars" role="list">
-          <li class="pillar" data-reveal>
-            <span class="pillar__num" aria-hidden="true">i.</span>
-            <div class="pillar__text">
-              <h3 class="pillar__title">Desenvolvimento <em class="accent-serif">personalizado</em></h3>
-              <p>Nada parte de um modelo pronto. Estrutura, identidade visual e recursos são definidos para o seu negócio, com tipografia, cor e espaço escolhidos para guiar a leitura.</p>
-            </div>
-            <div class="pillar__specimen specimen-type" aria-hidden="true">
-              <span class="specimen-type__h">Título</span>
-              <span class="specimen-type__s">Subtítulo que contextualiza</span>
-              <span class="specimen-type__p"></span><span class="specimen-type__p specimen-type__p--short"></span>
-            </div>
-          </li>
-          <li class="pillar" data-reveal>
-            <span class="pillar__num" aria-hidden="true">ii.</span>
-            <div class="pillar__text">
-              <h3 class="pillar__title">Código <em class="accent-serif">organizado</em></h3>
-              <p>HTML semântico e arquivos separados por responsabilidade. O site fica mais fácil de manter e de evoluir, e é melhor compreendido por buscadores e leitores de tela.</p>
-            </div>
-            <div class="pillar__specimen specimen-outline" aria-hidden="true">
-              <span class="specimen-outline__box">cabeçalho</span>
-              <span class="specimen-outline__box specimen-outline__box--main">conteúdo principal
-                <span class="specimen-outline__box">seção</span>
-                <span class="specimen-outline__box">seção</span>
-              </span>
-              <span class="specimen-outline__box">rodapé</span>
-            </div>
-          </li>
-          <li class="pillar" data-reveal>
-            <span class="pillar__num" aria-hidden="true">iii.</span>
-            <div class="pillar__text">
-              <h3 class="pillar__title">Atenção à <em class="accent-serif">experiência</em></h3>
-              <p>Botões, formulários e links têm estados de foco, erro e confirmação pensados. Nenhum elemento existe só para parecer funcional.</p>
-            </div>
-            <div class="pillar__specimen specimen-states" aria-hidden="true">
-              <span class="state">padrão</span>
-              <span class="state state--hover">hover</span>
-              <span class="state state--focus">foco</span>
-              <span class="state state--error">erro</span>
-            </div>
-          </li>
-          <li class="pillar" data-reveal>
-            <span class="pillar__num" aria-hidden="true">iv.</span>
-            <div class="pillar__text">
-              <h3 class="pillar__title"><em class="accent-serif">Responsividade</em> real</h3>
-              <p>Não é encolher a página: celulares, tablets e computadores recebem composições pensadas para cada tamanho de tela.</p>
-            </div>
-            <div class="pillar__specimen specimen-fluid" aria-hidden="true" data-loop>
-              <div class="specimen-fluid__frame"><div class="specimen-fluid__grid"><i></i><i></i><i></i></div></div>
-            </div>
-          </li>
-          <li class="pillar" data-reveal>
-            <span class="pillar__num" aria-hidden="true">v.</span>
-            <div class="pillar__text">
-              <h3 class="pillar__title">Estrutura técnica <em class="accent-serif">planejada</em></h3>
-              <p>Cada integração entra quando resolve um problema real, considerando custo e facilidade de manutenção para quem vai usar o site.</p>
-            </div>
-            <div class="pillar__specimen specimen-layers" aria-hidden="true">
-              <span style="--n:3">integrações</span>
-              <span style="--n:2">comportamento</span>
-              <span style="--n:1">apresentação</span>
-              <span style="--n:0">estrutura</span>
-            </div>
-          </li>
-        </ol>
-
-        <div class="applied">
-          <h3 class="applied__title">Já aplicado nos projetos</h3>
-          <ul class="applied__list" role="list">
-            <li data-reveal><strong>Agendamento pelo WhatsApp</strong> serviço, dia e horário escolhidos no site, na barbearia</li>
-            <li data-reveal><strong>Pedido pelo WhatsApp</strong> sacola montada no site e enviada pronta, na Lume e na Tostado</li>
-            <li data-reveal><strong>Aberto ou fechado</strong> aviso automático pelo horário, na barbearia, na Lume e na JM Açaí</li>
-            <li data-reveal><strong>Avaliações do Google</strong> nota e comentários de clientes reais, na barbearia</li>
-            <li data-reveal><strong>Catálogo por planilha</strong> produtos atualizados no Google Planilhas, na BM Eletrônicos</li>
-            <li data-reveal><strong>Abertura animada</strong> imagem que acompanha a rolagem, na Locomotiva</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- ====================================================== SOBRE -->
     <section class="section about" id="sobre" aria-labelledby="sobre-title" data-spy="sobre">
       <div class="container about__grid">
@@ -862,7 +752,7 @@
         </div>
 
         <div class="about__text">
-          <p class="eyebrow" data-reveal><span>06</span> Sobre</p>
+          <p class="eyebrow" data-reveal><span>05</span> Sobre</p>
           <h2 class="section-title" id="sobre-title" data-split>Quem conversa com você é quem <em class="accent-serif">desenvolve.</em></h2>
           <blockquote class="about__quote" data-reveal>
             <p>Construir soluções digitais exige mais do que escrever código. É preciso compreender o negócio, organizar a informação e criar uma experiência que faça sentido para quem utiliza.</p>
@@ -884,7 +774,7 @@
     <section class="section faq" id="faq" aria-labelledby="faq-title" data-spy="contato">
       <div class="container faq__grid">
         <header class="faq__head">
-          <p class="eyebrow" data-reveal><span>07</span> Dúvidas frequentes</p>
+          <p class="eyebrow" data-reveal><span>06</span> Dúvidas frequentes</p>
           <h2 class="section-title" id="faq-title" data-split>Antes de <em class="accent-serif">começar.</em></h2>
           <p class="section-lead" data-reveal>Não encontrou sua dúvida? Pergunte no formulário de contato.</p>
         </header>
@@ -939,7 +829,7 @@
       <div class="contact__aura" aria-hidden="true" data-loop></div>
       <div class="container contact__grid">
         <div class="contact__copy">
-          <p class="eyebrow" data-reveal><span>08</span> Contato</p>
+          <p class="eyebrow" data-reveal><span>07</span> Contato</p>
           <h2 class="contact__title" id="contato-title" data-split>Vamos colocar o seu negócio <em class="accent-serif">no ar?</em></h2>
           <p class="section-lead" data-reveal>Conte o que você faz e o que precisa. Eu respondo pelo WhatsApp.</p>
           <a class="contact__direct" data-wa-direct href="#contato" target="_blank" rel="noopener" hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Prefiro chamar direto no WhatsApp</a>
