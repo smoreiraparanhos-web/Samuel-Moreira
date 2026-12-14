@@ -24,7 +24,7 @@ Tudo que depende de você está em **`js/config.js`**. Campo vazio = o item corr
 Conferir no conteúdo (`index.html`):
 
 - **Preços** aprovados em 14/12/2026: Essencial R$ 690, Profissional R$ 1.290, Premium a partir de R$ 2.490 e Manutenção R$ 99/mês (opcional). O que entra em cada pacote está na seção Preços; revise se quiser mudar algo.
-- **Trabalhos**: Rodrigues TheBarber é cliente real (`delivered`). Lume Pizzaria, Tostado Burger, Locomotiva, JM Açaí e BM Eletrônicos são projetos conceito (`demo`). Acsa entra quando houver fotos reais dos vestidos; Maré de Essências fica de fora enquanto vira loja.
+- **Trabalhos**: Rodrigues TheBarber é cliente real (`delivered`). Lume Pizzaria, Tostado Burger, Locomotiva e BM Eletrônicos são projetos conceito (`demo`). Acsa entra quando houver fotos reais dos vestidos; Maré de Essências fica de fora enquanto vira loja.
 - **Barbearia**: `https://smoreiraparanhos-web.github.io/rodriguesthebarber/` (confirmado pelo autor).
 
 ## Conceito de texto

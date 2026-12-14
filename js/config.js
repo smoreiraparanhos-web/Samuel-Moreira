@@ -45,7 +45,6 @@ window.SM.config = {
     'lume': { status: 'demo' },
     'tostado': { status: 'demo' },
     'locomotiva': { status: 'demo' },
-    'jm-acai': { status: 'demo' },
     'bm-eletronicos': { status: 'demo' },
   },
 };
