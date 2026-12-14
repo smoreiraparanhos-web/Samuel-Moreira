@@ -35,18 +35,17 @@ window.SM.config = {
   },
 
   /* Status de cada projeto do portfólio. A chave é o data-demo no index.html.
-     'demo'      → "Projeto de portfólio"
+     'demo'      → "Projeto conceito"
      'delivered' → "Trabalho realizado" — use só para projetos de fato
                    entregues a um cliente.
      Os endereços publicados ficam no próprio HTML (visíveis sem JavaScript
      e para buscadores). */
   demos: {
+    'barbearia': { status: 'delivered' },
+    'lume': { status: 'demo' },
+    'tostado': { status: 'demo' },
     'locomotiva': { status: 'demo' },
-    'mare-de-essencias': { status: 'demo' },
-    'acsa': { status: 'demo' },
-    'barbearia': { status: 'demo' },
-    'colher-de-prosa': { status: 'demo' },
-    'bm-eletronicos': { status: 'demo' },
     'jm-acai': { status: 'demo' },
+    'bm-eletronicos': { status: 'demo' },
   },
 };
