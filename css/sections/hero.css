@@ -459,6 +459,7 @@
   }
 
   .frag--a { top: 22%; left: 46%; }
-  .frag--b { top: 62%; right: 6%; }
+  .frag--b { top: 80%; right: 4%; }
   .frag--c { top: 16%; right: 10%; }
+  .frag--d { top: 86%; right: auto; bottom: auto; left: 62%; }
 }
